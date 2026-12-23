@@ -9,17 +9,13 @@
   <link rel="icon" href="assets/favicon-k-32.png?v=k-scroll-20261006" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/favicon-k-180.png?v=k-scroll-20261006" sizes="180x180">
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/site-enhancements.css?v=river-carbon">
+  <link rel="stylesheet" href="assets/site-enhancements.css?v=river-atlas">
+  <link rel="stylesheet" href="assets/river-atlas.css">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-  <script src="assets/morepoc-sites.js" defer></script>
-  <script src="assets/world-land.js" defer></script>
-  <script src="assets/hydrobasins-map.js" defer></script>
-  <script src="assets/script.js?v=about-galleries-20261005" defer></script>
+  <script src="assets/script.js?v=river-atlas" defer></script>
   <script src="assets/analytics-privacy.js" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ef0f36de-5029-474d-8e68-99545c7f9ebd" data-domains="ytkgeo.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="sanitizeSiteAnalytics"></script>
-  <script src="assets/vendor/d3-array-3.2.4.min.js" defer></script>
-  <script src="assets/vendor/d3-geo-3.1.1.min.js" defer></script>
-  <script type="module" src="assets/hydrobasins-render.js?v=map-headers-20261006"></script>
+  <script type="module" src="assets/river-atlas.js"></script>
   <title>About | Yutian Ke</title>
 </head>
 <body class="academic-site about-page">
@@ -80,60 +76,91 @@
       </div>
     </section>
 
-    <section id="morepoc" class="section morepoc-section">
-      <div class="section-heading reveal">
-        <p class="section-kicker">Published dataset</p>
-        <h2>MOREPOC: a global map of riverine particulate organic carbon</h2>
-        <p>MOREPOC v1.1 is an open, georeferenced database of suspended particulate organic carbon in global rivers. The map highlights catchments I have worked in by default; the grouped river/location-level MOREPOC data layer can be turned on when visitors want to explore values.</p>
+    <section id="morepoc" class="section river-atlas" aria-labelledby="atlas-title">
+      <div class="section-heading">
+        <p class="section-kicker">Open data &nbsp;/&nbsp; MOREPOC v1.1</p>
+        <h2 id="atlas-title">MOREPOC river atlas</h2>
+        <p>Explore suspended particulate organic carbon (POC) in rivers around the world. Choose a river system to see its drainage network, sampling positions and published measurements.</p>
       </div>
-
-      <div class="morepoc-explorer reveal" data-morepoc-map>
-        <div class="morepoc-map-card">
-          <div class="morepoc-toolbar" aria-label="MOREPOC map controls">
-            <button class="map-toggle is-active" type="button" data-morepoc-basins aria-pressed="true">Visited catchments on</button>
-            <button class="map-toggle" type="button" data-morepoc-points-toggle aria-pressed="false">Show MOREPOC data</button>
+      <div class="atlas-frame">
+        <p class="atlas-status" role="status">Loading the river atlas…</p>
+        <noscript>Enable JavaScript for the interactive maps, or open the dataset below.</noscript>
+        <div class="atlas-app" hidden>
+          <div class="atlas-bar">
+            <button type="button" class="atlas-back" hidden>← World</button>
+            <h3 tabindex="-1">World</h3>
+            <label>Map by <select class="atlas-metric"></select></label>
           </div>
-          <svg class="morepoc-map" viewBox="0 0 1000 540" role="img" aria-labelledby="morepoc-map-title morepoc-map-desc">
-            <title id="morepoc-map-title">Global MOREPOC dataset map with highlighted field catchments</title>
-            <desc id="morepoc-map-desc">A HydroATLAS-derived global basin map highlighting Pearl, Yellow, Changjiang, Heilongjiang, and Yukon catchments, with an optional layer of MOREPOC site summaries.</desc>
-            <rect class="morepoc-ocean" width="1000" height="540" rx="28"/>
-            <g class="morepoc-graticule" aria-hidden="true">
-              <path d="M0 145 H1000 M0 270 H1000 M0 395 H1000"/>
-              <path d="M167 20 V520 M333 20 V520 M500 20 V520 M667 20 V520 M833 20 V520"/>
-            </g>
-            <g class="morepoc-land" aria-hidden="true">
-              <path d="M74 178 C120 122 208 112 262 154 C310 192 300 250 338 282 C388 324 356 402 286 426 C206 454 112 418 92 348 C70 274 28 232 74 178 Z"/>
-              <path d="M270 302 C324 300 380 338 386 392 C392 444 338 488 292 470 C256 456 236 400 250 356 C256 334 256 312 270 302 Z"/>
-              <path d="M416 176 C454 122 540 108 610 128 C688 150 712 220 678 276 C640 340 534 338 468 302 C420 276 382 226 416 176 Z"/>
-              <path d="M584 262 C660 234 760 252 814 318 C860 374 824 458 736 456 C670 454 620 414 604 360 C592 320 556 282 584 262 Z"/>
-              <path d="M700 126 C758 92 872 112 928 172 C974 220 946 274 874 278 C794 282 724 242 690 194 C676 172 678 142 700 126 Z"/>
-              <path d="M814 404 C856 386 920 402 944 442 C966 480 920 506 860 492 C820 482 790 434 814 404 Z"/>
-            </g>
-            <g class="morepoc-river-background" data-morepoc-rivers aria-hidden="true"></g>
-            <g class="morepoc-visited-layer" data-morepoc-visited></g>
-            <g class="morepoc-points-layer" data-morepoc-points></g>
-          </svg>
-          <div class="morepoc-legend">
-            <span><i class="legend-swatch visited"></i>Visited catchments</span>
-            <span><i class="legend-swatch point-low"></i>low POC %</span>
-            <span><i class="legend-swatch point-mid"></i>medium POC %</span>
-            <span><i class="legend-swatch point-high"></i>high POC %</span>
+          <div class="atlas-layout">
+            <div class="atlas-chart">
+              <div class="atlas-stage" role="group" aria-label="Map. Use the river list or position menu for overlapping points.">
+                <div class="atlas-plane">
+                  <div class="atlas-terrain"></div>
+                  <div class="atlas-pins"></div>
+                </div>
+                <div class="atlas-compass" hidden aria-hidden="true">N</div>
+                <div class="atlas-scale" hidden></div>
+                <div class="atlas-zoom">
+                  <button type="button" aria-label="Zoom in">+</button>
+                  <button type="button" aria-label="Zoom out">−</button>
+                  <button type="button" aria-label="Reset map view">⤢</button>
+                </div>
+                <div class="atlas-hint" hidden></div>
+                <div class="atlas-map-status" role="status" hidden></div>
+                <dialog class="atlas-choices" aria-labelledby="atlas-choose-title">
+                  <form method="dialog"><button aria-label="Close choices">×</button></form>
+                  <h4 id="atlas-choose-title"></h4>
+                  <div></div>
+                </dialog>
+              </div>
+              <div class="atlas-key"></div>
+            </div>
+            <div class="atlas-panel">
+              <div class="atlas-index">
+                <label for="atlas-search">River systems</label>
+                <input type="search" id="atlas-search" placeholder="River, tributary or country" autocomplete="off">
+                <div class="atlas-switch">
+                  <button type="button" aria-pressed="true">All rivers</button>
+                  <button type="button" aria-pressed="false">My fieldwork</button>
+                </div>
+                <div class="atlas-matches" aria-live="polite"></div>
+                <div class="atlas-list"></div>
+              </div>
+              <div class="atlas-detail" hidden>
+                <div class="atlas-context"></div>
+                <label>Sampled river<select class="atlas-river"></select></label>
+                <label>Reported position<select class="atlas-position"></select></label>
+                <div class="atlas-summary" aria-live="polite"></div>
+                <div class="atlas-notes"></div>
+              </div>
+            </div>
           </div>
+          <details class="atlas-table">
+            <summary>Browse records</summary>
+            <div class="atlas-paging">
+              <button type="button" class="atlas-csv">Download CSV</button>
+              <span aria-live="polite"></span>
+              <button type="button" aria-label="Previous page">←</button>
+              <button type="button" aria-label="Next page">→</button>
+            </div>
+            <div class="atlas-scroll" tabindex="0" role="region" aria-label="All reported fields, scroll horizontally">
+              <table></table>
+            </div>
+          </details>
         </div>
-
-        <aside class="morepoc-side-panel">
-          <div class="morepoc-stat-grid">
-            <article><strong>3,546</strong><span>SPM entries</span></article>
-            <article><strong>233</strong><span>locations</span></article>
-            <article><strong>121</strong><span>major river systems</span></article>
-          </div>
-          <div class="morepoc-readout" data-morepoc-readout>
-            <p class="section-kicker">Map selection</p>
-            <h3>Visited catchments are shown by default.</h3>
-            <p>Turn on the MOREPOC data layer to explore grouped river/location summaries and median values for POC concentration, POC content, delta 13C, F14C, and SPM.</p>
-          </div>
-          <p class="morepoc-note">Dataset source: <a href="https://doi.org/10.5281/zenodo.7055970">MOREPOC v1.1 on Zenodo</a>; data-description paper in <a href="https://doi.org/10.5194/essd-14-4743-2022">Earth System Science Data</a>. Basin background and visited catchments use HydroATLAS/BasinATLAS v10 level-06 geometries, dissolved and simplified for web display.</p>
-        </aside>
+      </div>
+      <div class="atlas-credit">
+        <a href="https://doi.org/10.5281/zenodo.7055970">Original dataset</a>
+        <a href="https://doi.org/10.5194/essd-14-4743-2022">Read the paper</a>
+        <details>
+          <summary>Map methods &amp; credits</summary>
+          <p><strong>Observations.</strong> Ke, Calmels, Bouchez &amp; Quantin (2022), <a href="https://zenodo.org/records/7055970">MOREPOC v1.1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The release reports 233 locations across 121 river systems. This atlas groups the 3,546 rows by the published river system and, within each system, by identical reported latitude and longitude. Of these, 3,339 rows have coordinates (852 distinct pairs worldwide); 207 have no coordinate pair. Positions are not snapped to channels. A position need not represent a unique station.</p>
+          <p><strong>Reading the symbols.</strong> World symbols locate river systems, not sampling positions. Colour shows the unweighted median of numeric records in each group, including unlocated records at world scale. These are not flux-weighted basin estimates. Records can differ in date, method and size fraction. Missing and censored values are excluded from medians but retained in the table. The CSV contains the 26 observation fields; consult the original workbook for reference and method metadata.</p>
+          <p><strong>Drainage.</strong> Each map shows a modelled contributing area upstream of one or more selected <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> reaches (Lehner &amp; Grill, 2013), not a watershed delineated at each sample. Boundaries and streams are derived from 15 arc-second HydroSHEDS flow directions. Line width indicates relative upstream grid cell count, not discharge. Catchment matches are approximate, especially in small, coastal, high-latitude and multi-outlet systems. Some views show the wider regional network. The table follows the source classification even for points outside the modelled area.</p>
+          <p><strong>Relief.</strong> <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a>, 60 arc seconds, shaded and tinted. Equal Earth world projection; local Lambert azimuthal equal-area maps with approximate centre scale and north. Zoom enlarges the maps without adding terrain resolution.</p>
+          <p><strong>HydroSHEDS.</strong> Lehner, B., Verdin, K., Jarvis, A. (2008). <a href="https://doi.org/10.1029/2008EO100001">New global hydrography derived from spaceborne elevation data.</a> Eos, Transactions, AGU, 89(10): 93-94.</p>
+          <p>This product MOREPOC river atlas incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within MOREPOC river atlas, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at <a href="https://www.hydrosheds.org">https://www.hydrosheds.org</a>.</p>
+        </details>
       </div>
     </section>
 

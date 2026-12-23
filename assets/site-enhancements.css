@@ -71,54 +71,7 @@
 .about-mini-card:nth-child(2){background:var(--clay)}
 .about-mini-card h3{margin-bottom:.35rem;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.35rem}
 .about-mini-card p{margin-bottom:0;color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.55}
-.morepoc-section{padding-top:1.25rem}
-.morepoc-section .section-heading{max-width:860px}
-.morepoc-explorer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:1.2rem;align-items:stretch}
-.morepoc-map-card,.morepoc-side-panel{border:1px solid rgba(11,61,70,.1);border-radius:5px;background:#fff;box-shadow:none}
-.morepoc-map-card{padding:1rem;overflow:hidden}
-.morepoc-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:.9rem}
-.map-toggle{border:1px solid rgba(11,61,70,.16);border-radius:3px;padding:.62rem .9rem;color:var(--deep);background:#fff;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
-.map-toggle:hover,.map-toggle:focus-visible{box-shadow:none}
-.map-toggle.is-active{border-color:rgba(11,61,70,.08);color:#fff;background:var(--deep)}
-.morepoc-map{display:block;width:100%;height:auto;border-radius:4px;background:#dcefee}
-.morepoc-ocean{fill:#dcefee}
-.morepoc-graticule path{fill:none;stroke:rgba(11,61,70,.13);stroke-width:1}
-.morepoc-land path{fill:#f2ead8;stroke:#fff;stroke-width:1.4;opacity:.92}
-.morepoc-river-background path{fill:none;stroke:rgba(42,135,148,.34);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.morepoc-map-card.has-hydrobasins .morepoc-land,.morepoc-map-card.has-hydrobasins .morepoc-river-background{display:none}
-.hydrobasins-background path{fill:rgba(42,135,148,.16);stroke:rgba(42,135,148,.34);stroke-width:.8;fill-rule:evenodd}
 
-
-.hydrobasin-visited-basin{fill:rgba(215,112,75,.42);stroke:#d7704b;stroke-width:2.15}
-.visited-basin-group{cursor:pointer;outline:none}
-.visited-basin{fill:rgba(215,112,75,.38);stroke:#d7704b;stroke-width:2;stroke-linejoin:round}
-.visited-river{fill:none;stroke:#0b3d46;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.visited-label{font-size:13px;font-weight:900;letter-spacing:.02em;fill:#0b3d46;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.visited-basin-group:hover .visited-basin,.visited-basin-group:focus .visited-basin{fill:rgba(215,112,75,.58);stroke-width:2.8}
-.morepoc-map-card.is-basins-hidden .morepoc-visited-layer{opacity:0;pointer-events:none}
-.morepoc-points-layer{opacity:0;pointer-events:none;transition:opacity .25s ease}
-.morepoc-map-card.is-points-visible .morepoc-points-layer{opacity:1;pointer-events:auto}
-.morepoc-point{stroke:#fff;stroke-width:.9;cursor:pointer;transition:r .18s ease,stroke-width .18s ease,opacity .18s ease}
-.morepoc-point:hover,.morepoc-point:focus{stroke-width:2;opacity:1}
-.point-low{fill:#4f9db2}.point-mid{fill:#d7a857}.point-high{fill:#d7704b}.point-unknown{fill:#66777a}
-.morepoc-legend{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin:.9rem .15rem .1rem;color:var(--muted);font-size:.8rem;font-weight:800}
-.morepoc-legend span{display:inline-flex;gap:.38rem;align-items:center}
-.legend-swatch{display:inline-block;width:.82rem;height:.82rem;border-radius:50%;background:#66777a;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(11,61,70,.08)}
-.legend-swatch.visited{border-radius:.18rem;background:#d7704b}.legend-swatch.low{background:#4f9db2}.legend-swatch.mid{background:#d7a857}.legend-swatch.high{background:#d7704b}
-.morepoc-side-panel{display:grid;gap:1rem;padding:1.2rem}
-.morepoc-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
-.morepoc-stat-grid div{padding:.85rem .7rem;border-radius:4px;background:#f1efe7;text-align:center}
-.morepoc-stat-grid strong{display:block;color:var(--deep);font-size:1.35rem;line-height:1}
-.morepoc-stat-grid span{display:block;margin-top:.28rem;color:var(--muted);font-size:.68rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
-.morepoc-readout{min-height:250px;padding:1rem;border-radius:4px;background:#f7f2e8}
-.morepoc-readout .section-kicker{margin-bottom:.45rem}
-.morepoc-readout h3{margin:0 0 .35rem;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.45rem;color:var(--deep)}
-.morepoc-readout p{margin:0 0 .9rem;color:var(--muted);font-size:.92rem;line-height:1.55}
-.morepoc-readout dl{display:grid;gap:.45rem;margin:0}
-.morepoc-readout div{display:flex;justify-content:space-between;gap:.7rem;border-bottom:1px solid rgba(11,61,70,.08);padding-bottom:.38rem}
-.morepoc-readout dt{color:var(--deep);font-weight:900}
-.morepoc-readout dd{margin:0;color:var(--muted);font-weight:800;text-align:right}
-.morepoc-note{margin:0;color:var(--muted);font-size:.82rem;line-height:1.55}
 .dataset-publications .section-heading{max-width:900px}
 .dataset-list li{align-items:flex-start}
 .dataset-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.72rem}
@@ -153,8 +106,7 @@
 .update-visual-delta{background:#3d6a70}
 
 @media (max-width:980px){.intro-panel{grid-template-columns:1fr}.intro-portrait{justify-self:center}.intro-copy{text-align:left}.expertise-card{margin-top:.4rem}}
-@media (max-width:900px){.morepoc-explorer{grid-template-columns:1fr}.morepoc-map-card{overflow-x:auto}.morepoc-map{min-width:760px}.morepoc-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.button.icon-button{width:44px;min-width:44px}.intro-portrait img{width:180px;height:180px}.intro-portrait::before{display:none}.affiliation-line{align-items:flex-start}.journal-badge{width:100%;border-radius:4px}.journal-badge strong{font-size:.7rem}.about-profile-card{min-height:420px;padding:2rem 1.25rem}.about-profile-card img{width:190px;height:190px}.about-profile-card figcaption strong{font-size:1.75rem}.morepoc-stat-grid,.live-record-grid{grid-template-columns:1fr}.morepoc-toolbar{display:grid}.map-toggle{width:100%}}
+@media (max-width:600px){.button.icon-button{width:44px;min-width:44px}.intro-portrait img{width:180px;height:180px}.intro-portrait::before{display:none}.affiliation-line{align-items:flex-start}.journal-badge{width:100%;border-radius:4px}.journal-badge strong{font-size:.7rem}.about-profile-card{min-height:420px;padding:2rem 1.25rem}.about-profile-card img{width:190px;height:190px}.about-profile-card figcaption strong{font-size:1.75rem}.live-record-grid{grid-template-columns:1fr}}
 .updates-list-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:stretch}.updates-list{display:flex;flex-direction:column}.update-entry-list{height:var(--entry-list-h,32rem);overflow:hidden}.updates-list.is-expanded .update-entry-list{height:auto}.update-list-toggle{margin-top:auto;padding:.85rem 1.6rem;border:0;border-top:1px solid rgba(11,61,70,.1);background:transparent;color:var(--teal);font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-align:left;text-transform:uppercase;cursor:pointer}.update-list-toggle:hover{background:rgba(230,240,237,.5)}.update-list-toggle[hidden]{display:none}@media (max-width:1100px){.updates-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.updates-list-grid{grid-template-columns:1fr}.update-entry-list{height:auto}.update-list-toggle{display:none}}
 .updates-list{overflow:hidden;border:1px solid rgba(11,61,70,.12);border-radius:1.45rem;background:rgba(255,255,255,.78);box-shadow:none}
 .updates-list-heading{padding:1.6rem 1.6rem 1.15rem}
@@ -299,9 +251,6 @@
 @media (max-width:600px){.field-film-heading{align-items:start;flex-direction:column;gap:.4rem}.field-film-actions{font-size:.78rem}.field-film-group figure{width:210px;height:125px}}
 @media (prefers-reduced-motion:reduce){.field-film-track.is-animated{animation:none}}
 
-/* real coastlines beneath the basin highlight */
-.world-land path{fill:#e6e0cd;stroke:rgba(11,61,70,.22);stroke-width:.7;vector-effect:non-scaling-stroke}
-.morepoc-map-card.has-hydrobasins .world-land{display:block}
 
 /* click a wall photo for the uncropped frame */
 .photo-wall-item{cursor:zoom-in}

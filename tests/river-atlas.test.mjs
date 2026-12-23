@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const dir = new URL("../assets/morepoc/", import.meta.url);
+const read = name => readFileSync(new URL(name, dir));
+const { fields, basins, height, overview } = JSON.parse(read("observations.json"));
+const rows = basins.flatMap(b => b.rows);
+
+test("MOREPOC v1.1 observation fields and numeric coverage match the published release", () => {
+  assert.equal(fields.length, 26);
+  assert.equal(fields[0], "bas_id");
+  assert.equal(new Set(basins.map(b => b.name)).size, 121);
+  assert.equal(rows.length, 3546);
+  for (const [key,n] of Object.entries({perc_poc:3053,d13C_poc:3402,D14C_poc:2283,perc_tn:1936,alsi_ratio:299})) {
+    assert.equal(rows.filter(r => Number.isFinite(r[fields.indexOf(key)-1])).length,n,key);
+  }
+  assert.ok(rows.some(r => r[fields.indexOf("conc_spm")-1] === "< 3"));
+});
+
+test("positions preserve unlocated, repeated and off-map samples", () => {
+  const located = new Set();
+  let absent = 0;
+  let offMap = 0;
+  for (const row of rows) {
+    // bas_id is stored on the parent and the final column contains map coordinates.
+    assert.equal(row.length,fields.length);
+    const lat = row[fields.indexOf("lat")-1], lon = row[fields.indexOf("lon")-1];
+    const pos = row.at(-1);
+    if (lat == null || lon == null) {
+      assert.equal(pos,null);
+      absent++;
+      continue;
+    }
+    located.add([lat,lon].join(","));
+    assert.ok(pos.length === 5 && pos.every(Number.isFinite));
+    assert.ok(pos[2] >= 0 && pos[2] <= 2000 && pos[3] >= 0 && pos[3] <= height);
+    assert.ok([0,1].includes(pos[4]));
+    if (pos[0] < 0 || pos[0] > 1000 || pos[1] < 0 || pos[1] > 720) offMap++;
+  }
+  assert.equal(absent,207);
+  assert.equal(located.size,852);
+  assert.equal(offMap,3);
+  const tay = basins.find(b => b.name === "Tay");
+  assert.match(tay.note,/reversed/);
+  assert.ok(tay.rows[0].at(-1)[1] > 720);
+});
+
+test("every system resolves to relief, divide, drainage and an overview", () => {
+  const maps = new Set(basins.map(b => b.map));
+  assert.deepEqual(new Set(Object.keys(overview)),maps);
+  assert.equal(readdirSync(dir).length,2+2*maps.size);
+  for (const key of maps) {
+    assert.match(key,/^\d+(-\d+)*$/);
+    const g = JSON.parse(read(key+".json"));
+    assert.ok(g.scale > 0 && Number.isFinite(g.scale));
+    assert.match(g.divide,/^M[\d,M Z-]+Z$/);
+    assert.equal(g.channels.length,4);
+    assert.match(g.channels.join(""),/^M[\d,M -]+$/);
+    assert.equal(read(key+".webp").toString("ascii",8,12),"WEBP");
+  }
+  assert.equal(read("earth.webp").toString("ascii",8,12),"WEBP");
+  assert.equal(basins.find(b => b.name === "Tombigbee").map, "70781306");
+});
