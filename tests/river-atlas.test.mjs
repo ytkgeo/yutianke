@@ -81,12 +81,33 @@ test("every system resolves to relief, divide, drainage and an overview", () => 
 
 test("every extent has precipitation and temperature maps alongside the default relief", () => {
   const keys = ["earth", ...Object.keys(overview)];
-  assert.equal(readdirSync(new URL("layers/",dir)).length,1 + keys.length*2);
   for (const key of keys) {
     for (const layer of ["precipitation","temperature"]) {
       const path = "layers/" + key + "-" + layer + ".webp";
       assert.equal(read(path).toString("ascii",8,12),"WEBP",path);
     }
+  }
+});
+
+test("permafrost coverage distinguishes 0% from no data and only lists available map images", () => {
+  const {maps,classes} = JSON.parse(read("layers/permafrost.json"));
+  const home = readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(home, /<option value="relief" selected>/);
+  assert.match(home, /<option value="permafrost">Permafrost coverage<\/option>/);
+  assert.match(home, /10\.5285\/d235665772ec4b558e9a89ac85595e71/);
+  assert.deepEqual(classes.map(([name]) => name), ["0%", "Isolated", "Sporadic", "Discontinuous", "Continuous", "No data"]);
+  assert.deepEqual(classes.map(([, ,range]) => range), ["", ">0 to <10%", "10 to <50%", "50 to <90%", "90–100%", ""]);
+  assert.equal(new Set(classes.map(([,colour]) => colour)).size,classes.length);
+  const keys = ["earth", ...Object.keys(overview)];
+  assert.ok(maps.includes("earth"));
+  assert.equal(maps.length,47);
+  assert.equal(basins.filter(b => maps.includes(b.map)).length,48);
+  assert.ok(maps.includes(basins.find(b => b.name === "Yukon").map));
+  assert.ok(!maps.includes(basins.find(b => b.name === "Amazon").map));
+  assert.equal(readdirSync(new URL("layers/",dir)).length,2 + keys.length*2 + maps.length);
+  for (const key of maps) {
+    assert.ok(keys.includes(key));
+    assert.equal(read("layers/"+key+"-permafrost.webp").toString("ascii",8,12),"WEBP");
   }
 });
 

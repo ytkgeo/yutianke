@@ -22,10 +22,10 @@
   <link rel="apple-touch-icon" href="assets/favicon-k-180.png?v=k-scroll-20261006" sizes="180x180">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/site-enhancements.css?v=carbon-research-20261108">
-  <link rel="stylesheet" href="assets/river-atlas.css?v=delta14c">
+  <link rel="stylesheet" href="assets/river-atlas.css?v=permafrost">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="assets/script.js?v=round-play-position-20260929" defer></script>
-  <script type="module" src="assets/river-atlas.js?v=home-isotopes"></script>
+  <script type="module" src="assets/river-atlas.js?v=permafrost"></script>
   <script src="assets/analytics-privacy.js" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ef0f36de-5029-474d-8e68-99545c7f9ebd" data-domains="ytkgeo.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="sanitizeSiteAnalytics"></script>
   <title>Yutian Ke | Organic Carbon Dynamics in Changing Landscapes</title>
@@ -210,6 +210,7 @@
                   <option value="relief" selected>Shaded relief</option>
                   <option value="precipitation">Mean annual precipitation</option>
                   <option value="temperature">Mean annual temperature</option>
+                  <option value="permafrost">Permafrost coverage</option>
                 </select>
               </label>
               <label>Map by <select class="atlas-metric"></select></label>
@@ -245,7 +246,7 @@
                   <div></div>
                 </dialog>
               </div>
-              <div class="atlas-climate" hidden></div>
+              <div class="atlas-climate" aria-live="polite" hidden></div>
               <div class="atlas-key"></div>
             </div>
             <div class="atlas-panel">
@@ -288,6 +289,7 @@
         <a href="https://doi.org/10.5194/essd-14-4743-2022">Read the paper</a>
         <details>
           <summary>Map methods &amp; credits</summary>
+          <p><strong>Permafrost.</strong> Colours show the modelled fraction of ground underlain by permafrost in 2023, not the percentage of a river basin or conditions when a sample was collected. Grey land has no model value and is distinct from 0% coverage. The world map averages available 0.01° grid cells in 0.1° blocks; drainage maps use the nearest source cell. Source: <a href="https://doi.org/10.5285/d235665772ec4b558e9a89ac85595e71">Westermann et al. (2025), ESA Climate Change Initiative, Permafrost CCI project, Northern Hemisphere permafrost extent v5.0</a>, University of Oslo and partners, via CEDA.</p>
           <p><strong>Climate.</strong> Mean annual temperature (BIO1, °C) and precipitation (BIO12, mm/year) over land, derived from <a href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1</a> at 2.5 arc minutes for 1970–2000 (<a href="https://doi.org/10.1002/joc.5086">Fick &amp; Hijmans, 2017</a>). These are long-term averages, not conditions at the time of sampling. Ocean relief is for geographic context only. Grey land indicates missing climate data.</p>
           <p><strong>Radiocarbon.</strong> The shared scale shows median Δ¹⁴C (‰) for river particulate organic carbon (POC) and marine sediment total organic carbon (TOC). River medians represent each system on the world map and each sampling position on drainage maps. For MOSAIC, we take the median of replicate TOC measurements per sample, then the median across samples at each position, including all available cores and depths. The marine layer is not restricted to surface sediment. Grey symbols indicate missing values.</p>
           <p><strong>Marine sediment.</strong> The optional layer uses the <a href="https://doi.org/10.5281/zenodo.8322094">MOSAIC v2.0 archive</a> described by <a href="https://essd.copernicus.org/articles/15/4105/2023/">Paradis et al. (2023), Earth System Science Data, 15, 4105–4125</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The archived SQL file contains 20,851 core entries at 20,290 distinct coordinate pairs, grouped here by exact latitude and longitude. The paper reports 21,539 locations. Marine symbols show positions within the map frame, not a link to a particular river. Bulk sediment TOC ranges span all available depths and replicates at each position. Marine data do not enter MOREPOC summaries, tables or downloads.</p>

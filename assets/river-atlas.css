@@ -29,6 +29,9 @@
 .atlas-marine{position:absolute;width:100%;left:0;pointer-events:none}
 .atlas-climate{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;padding:.9rem 1.3rem;color:var(--deep);border-bottom:1px solid var(--line);font-size:.82rem}
 .atlas-climate>span{color:#526867;font-size:.76rem}
+.atlas-permafrost{display:grid;grid-template-columns:repeat(6,auto);gap:.5rem .35rem;width:100%;margin-top:.25rem}
+.atlas-permafrost span{border-top:8px solid var(--colour);padding-top:.25rem;font-size:.77rem;font-weight:600}
+.atlas-permafrost small{display:block;font-size:.74rem;font-weight:500;color:#526867}
 .atlas-ramp{display:flex;justify-content:space-between;width:100%;padding-top:.25rem;font-size:.78rem;font-weight:600}
 .atlas-ramp span{flex:1;min-width:0;text-align:center;padding-top:.8rem}
 .atlas-ramp.precipitation{background:linear-gradient(to right,#dbc08b,#e6d7a5,#c8dca8,#86c59e,#4eb5ad,#4397bd,#476fb1,#493d83) center .25rem/87.5% 8px no-repeat}
@@ -153,6 +156,7 @@
   .atlas-frame input,.atlas-frame select{font-size:1rem}
   .atlas-bar,.atlas-paging,.atlas-panel,.atlas-key,#marine-credit,.atlas-climate{padding:.9rem}
   .atlas-ramp{font-size:clamp(.59rem,2.9vw,.77rem)}
+  .atlas-permafrost{grid-template-columns:repeat(3,1fr)}
   .atlas-controls{grid-template-columns:minmax(0,1fr)}
   .atlas-bar label{width:100%;gap:.5rem;white-space:nowrap}
   .atlas-controls select{font-size:max(16px,1rem)}
@@ -175,4 +179,7 @@
   .atlas-paging{font-size:.78rem}
   .atlas-paging button{padding:.5rem}
   .atlas-paging .atlas-csv{flex-basis:100%}
+}
+@media(max-width:375px){
+  .atlas-permafrost{grid-template-columns:repeat(2,1fr)}
 }

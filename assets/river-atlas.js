@@ -118,9 +118,28 @@ function legend() {
   key.replaceChildren(title, scale, element("p", "", description + marineTip));
 }
 
-function climateLegend() {
+let permafrost;
+function climateLegend(covered) {
   climateKey.hidden = basemap.value === "relief";
   if (climateKey.hidden) return;
+  if (basemap.value === "permafrost") {
+    const title = element("strong", "", "Permafrost coverage");
+    const source = element("span", "", "ESA CCI v5.0 · 2023 · Northern Hemisphere");
+    climateKey.replaceChildren(title, source);
+    if (!covered) {
+      climateKey.append(element("span", "", "No model data for this view. Showing shaded relief."));
+      return;
+    }
+    const scale = element("div", "atlas-permafrost");
+    for (const [name, colour, range] of permafrost.classes) {
+      const item = element("span", "", name);
+      item.style.setProperty("--colour", colour);
+      if (range) item.append(element("small", "", range));
+      scale.append(item);
+    }
+    climateKey.append(scale);
+    return;
+  }
   const rain = basemap.value === "precipitation";
   const title = basemap.selectedOptions[0].text + (rain ? " (mm/year)" : " (°C)");
   const ticks = rain ? ["0","250","500","1000","1500","2000","3000","4000+"] : ["≤−30","−20","−10","0","10","20","≥30"];
@@ -288,7 +307,7 @@ stage.addEventListener("click", event => {
 
 // The image and vector layers use the same projection and extent. Keep pins at
 // screen size when zooming so close positions can be separated.
-function drawBase(geo) {
+function drawBase(geo, layer) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   regions.clear();
@@ -302,7 +321,11 @@ function drawBase(geo) {
   if (geo) {
     path(geo.divide, "#fffceb", 4, .92);
     path(geo.divide, "#294f43", 1.6, .96);
-    geo.channels.forEach((d,i) => path(d, ["#397d92","#1c7497","#126496","#064679"][i], [.82,1.35,2.1,3.4][i], [.67,.84,.95,1][i]));
+    const widths = [.82,1.35,2.1,3.4];
+    if (layer === "permafrost") {
+      geo.channels.forEach((d,i) => path(d, "#f5ffff", widths[i] + 1.25, .6));
+    }
+    geo.channels.forEach((d,i) => path(d, ["#397d92","#1c7497","#126496","#064679"][i], widths[i], [.67,.84,.95,1][i]));
   } else {
     path(db.grid, "#d3e8ee", 1.25, .24);
     for (const [key,[divide, channels]] of Object.entries(db.overview)) {
@@ -335,9 +358,7 @@ async function loadMap() {
   const target = basin;
   const layer = basemap.value;
   const key = target?.map || "earth";
-  const climate = layer !== "relief";
-  stage.classList.toggle("is-climate", climate);
-  climateLegend();
+  climateKey.hidden = true;
   geometry = null;
   terrain.replaceChildren();
   stage.classList.toggle("is-local", !!target);
@@ -345,15 +366,25 @@ async function loadMap() {
   $(".atlas-compass").hidden = !target;
   mapStatus.hidden = false;
   mapStatus.textContent = "Loading map…";
-  const image = new Image();
-  image.alt = basemap.selectedOptions[0].text + (target ? " and modelled drainage: " + (target.context || target.label) : ", Equal Earth projection");
-  image.src = asset((climate ? "layers/" + key + "-" + layer : key) + ".webp");
   try {
+    if (layer === "permafrost" && !permafrost) {
+      permafrost = await read("layers/permafrost.json");
+      if (request !== mapRequest) return;
+    }
+    // Missing model coverage is not zero permafrost. Keep the selection for the next view.
+    const covered = layer !== "permafrost" || permafrost.maps.includes(key);
+    const climate = layer !== "relief" && covered;
+    const image = new Image();
+    const label = covered ? basemap.selectedOptions[0].text : "Shaded relief";
+    image.alt = label + (target ? " and modelled drainage: " + (target.context || target.label) : ", Equal Earth projection");
+    image.src = asset((climate ? "layers/" + key + "-" + layer : key) + ".webp");
     const [geo] = await Promise.all([target ? read(target.map + ".json") : null, image.decode()]);
     if (request !== mapRequest) return;
+    stage.classList.toggle("is-climate", climate);
+    climateLegend(covered);
     geometry = geo;
     terrain.replaceChildren(image);
-    drawBase(geo);
+    drawBase(geo, covered ? layer : "relief");
     mapStatus.hidden = true;
     positionMap();
   } catch {
