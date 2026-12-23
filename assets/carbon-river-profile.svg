@@ -1,104 +1,5384 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338">
-  <title>Organic carbon from source to fate</title>
-  <desc>A river long profile showing organic carbon released from uplands, mixed and transformed in the river, and degraded, buried, remobilized, or exported farther downstream. A dam impounds a reservoir with a sediment deposit. Arrows indicate pathways, not fluxes or distances.</desc>
-  <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="#f7f7ef"/>
-      <stop offset="1" stop-color="#e1ebe4"/>
-    </linearGradient>
-    <linearGradient id="sediment" x2="0" y2="1">
-      <stop stop-color="#d0ba8d"/>
-      <stop offset="1" stop-color="#b4976d"/>
-    </linearGradient>
-    <pattern id="carbon-grains" width="36" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="2" fill="#765a40" opacity=".55"/>
-      <circle cx="28" cy="19" r="1.5" fill="#765a40" opacity=".55"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#155762"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="585"
+   viewBox="0 0 800 585"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg828"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="title">Organic carbon in river corridors</title>
+  <desc
+     id="desc">Permafrost thaw can expose carbon to erosion. A dam can change which particles travel downstream. Suspended minerals and organic matter can aggregate into flocs. Organic carbon buried in floodplain mud may persist, degrade or return to the channel through bank erosion. The diagrams show different settings and scales.</desc>
+  <defs
+     id="defs26">
+    <marker
+       id="arrow0"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#4d4c48"
+         id="path8" />
     </marker>
-    <marker id="air-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#994f36"/>
+    <marker
+       id="arrow1"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#375876"
+         id="path11" />
     </marker>
-    <path id="tree" d="M0 0L-9 18H-4L-12 29H-2V36H2V29H12L4 18H9Z"/>
+    <marker
+       id="arrow2"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#894628"
+         id="path14" />
+    </marker>
+    <marker
+       id="arrow3"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#1f1e1d"
+         id="path17" />
+    </marker>
+    <marker
+       id="arrow4"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#557795"
+         id="path20" />
+    </marker>
+    <marker
+       id="arrow5"
+       markerUnits="userSpaceOnUse"
+       markerWidth="7.5"
+       markerHeight="7.5"
+       refX="7.1"
+       refY="3.75"
+       orient="auto">
+      <path
+         d="M0 0L7.25 3.75 0 7.5Z"
+         fill="#d28762"
+         id="path23" />
+    </marker>
   </defs>
-
-  <path fill="url(#sky)" d="M0 0H960V338H0Z"/>
-  <path fill="#cfdbcf" d="M0 174L103 88L163 128L211 104L343 207L460 233H0Z"/>
-  <path fill="#dae3d6" d="M417 232L533 171L608 204L679 168L817 235H417Z"/>
-  <path fill="url(#sediment)" d="M0 149L76 99L111 128L151 126L202 167L254 201L337 222L452 233L527 228L595 228L658 239L726 234L785 241Q837 251 868 272L960 313V338H0Z"/>
-  <path fill="#cbd9d3" d="M0 156L77 107L111 137L147 137L183 165L211 184L190 205L144 189L98 172L52 181L0 197Z"/>
-  <path fill="#f1f3eb" d="M38 123L76 99L106 124L83 118L71 124L63 117Z"/>
-  <path fill="#a88e6c" opacity=".64" d="M0 271Q94 243 186 265T372 278Q448 263 513 283T701 287Q822 282 960 313V338H0Z"/>
-  <path fill="#967c5c" opacity=".55" d="M0 313Q99 292 183 303T394 315Q467 299 527 312T716 317Q831 305 960 330V338H0Z"/>
-  <path fill="none" stroke="#836d52" stroke-width="2" opacity=".52" d="M0 235Q78 212 151 236T325 255M0 278Q102 252 191 273T390 282M0 318Q93 299 180 310T385 322"/>
-  <path fill="url(#carbon-grains)" d="M442 239Q548 228 656 247L811 246L831 281Q733 272 655 283T478 271Z"/>
-  <path fill="none" stroke="#8a6c4a" stroke-width="2" opacity=".6" d="M493 253Q554 242 605 253T733 258Q778 251 817 266M534 272Q577 261 629 269T750 272Q790 266 830 279"/>
-
-  <path fill="#92b9bd" d="M783 239H960V313Q883 297 849 273Q827 254 783 243Z"/>
-  <path fill="none" stroke="#bed4d4" stroke-width="2" d="M848 250H882M909 250H952M871 270H904M928 270H960M919 290H955"/>
-  <path fill="none" stroke="#879777" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M0 149L76 99L111 128L151 126L202 167L254 201L337 222"/>
-  <path fill="none" stroke="#8d9e77" stroke-width="6" stroke-linecap="round" d="M466 234Q532 223 586 229Q619 229 655 238M675 238Q730 231 779 241"/>
-  <g fill="#526d55">
-    <use href="#tree" transform="translate(115 99) scale(.8)"/>
-    <use href="#tree" transform="translate(140 88) scale(1.05)"/>
-    <use href="#tree" transform="translate(160 111) scale(.74)"/>
-    <use href="#tree" transform="translate(508 200) scale(.78)"/>
-    <use href="#tree" transform="translate(533 190) scale(1.03)"/>
-    <use href="#tree" transform="translate(557 202) scale(.73)"/>
-    <use href="#tree" transform="translate(734 204) scale(.87)"/>
-    <use href="#tree" transform="translate(755 213) scale(.67)"/>
+  <g
+     id="paper">
+    <rect
+       width="800"
+       height="585"
+       fill="white"
+       id="rect17" />
   </g>
-  <path fill="none" stroke="#357b87" stroke-width="11" stroke-linecap="round" d="M139 130Q183 145 207 175Q225 193 254 203M478 235Q505 236 528 234Q602 226 652 240T796 241L846 242"/>
-  <path fill="none" stroke="#82b7bf" stroke-width="2.5" stroke-linecap="round" d="M153 135Q185 150 208 176Q225 191 254 201M484 233Q507 233 526 231Q603 223 654 237T791 239L842 239"/>
-  <g id="dam-and-reservoir">
-    <path fill="#357b87" d="M245 200H468L481 237Q355 233 291 217Q263 211 245 200Z"/>
-    <path fill="#af8b62" d="M284 215Q332 221 372 222Q415 220 478 227L481 237Q355 233 291 217Z"/>
-    <path fill="none" stroke="#a2c9cc" stroke-width="2.5" d="M256 203H455"/>
-    <path fill="#746f64" stroke="#534f46" stroke-width="2" stroke-linejoin="round" d="M457 188H473L474 204L491 240H451L457 215Z"/>
-    <path fill="none" stroke="#cbc5b7" stroke-width="3" d="M457 192H473M462 197V215L458 235"/>
-    <path fill="none" stroke="#626e6b" stroke-width="2.5" stroke-linecap="round" d="M484 128L468 180"/>
-  </g>
-  <g fill="#b07345" stroke="#f7f6ef" stroke-width="1.5">
-    <circle cx="214" cy="183" r="4.5"/>
-    <circle cx="238" cy="201" r="4"/>
-    <circle cx="309" cy="211" r="4.5"/>
-    <circle cx="353" cy="214" r="3.5"/>
-    <circle cx="388" cy="223" r="4.5"/>
-    <circle cx="399" cy="225" r="4"/>
-    <circle cx="580" cy="232" r="4.5"/>
-    <circle cx="646" cy="239" r="4.5"/>
-  </g>
-
-  <g fill="none" stroke="#155762" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow)">
-    <path d="M183 123Q203 133 212 157"/>
-    <path d="M344 186Q382 194 423 192"/>
-    <path d="M554 280Q542 263 549 244"/>
-    <path d="M673 249Q677 266 677 282"/>
-    <path d="M812 229Q860 221 904 227"/>
-  </g>
-  <path d="M648 226Q630 206 630 174" fill="none" stroke="#994f36" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 7" marker-end="url(#air-arrow)"/>
-
-  <g font-family="system-ui, sans-serif" font-weight="750" font-size="27">
-    <g fill="#173e45">
-      <circle cx="51" cy="46" r="17" fill="#526d55"/>
-      <text x="51" y="54" text-anchor="middle" fill="#fff" font-size="22">1</text>
-      <text x="78" y="55">Source</text>
-      <circle cx="363" cy="46" r="17" fill="#155762"/>
-      <text x="363" y="54" text-anchor="middle" fill="#fff" font-size="22">2</text>
-      <text x="390" y="55">Transformation</text>
-      <circle cx="749" cy="46" r="17" fill="#994f36"/>
-      <text x="749" y="54" text-anchor="middle" fill="#fff" font-size="22">3</text>
-      <text x="776" y="55">Fate</text>
+  <g
+     id="source">
+    <rect
+       width="400"
+       height="250"
+       fill="white"
+       id="rect20" />
+    <g
+       id="eroding-bank"
+       transform="translate(7,53) scale(.658 .65)">
+      <defs
+         id="defs25">
+        <clipPath
+           id="bankcrop">
+          <rect
+             x="9"
+             y="25"
+             width="240"
+             height="205"
+             id="rect22" />
+        </clipPath>
+      </defs>
+      <g
+         clip-path="url(#bankcrop)"
+         id="g187">
+        <rect
+           x="65"
+           y="141"
+           width="190"
+           height="89"
+           fill="#49adda"
+           id="rect27" />
+        <path
+           d="M65 141H249"
+           fill="none"
+           stroke="#375876"
+           stroke-width="1.4"
+           id="path29" />
+        <path
+           d="M198 146H239"
+           fill="none"
+           stroke="white"
+           stroke-width="1.2"
+           id="path31" />
+        <path
+           d="M10 53 C42 50 76 58 110 52 L144 55 L141 68 L145 75 L136 80 L135 93 L143 99 L140 107 L148 112 L141 119 L144 129 L134 132 L135 142 L127 146 L128 154 L145 160 L154 176 L177 187 L190 202 C225 209 249 209 280 206 S341 212 385 208 S462 194 481 202 Q497 210 529 209 C578 208 604 196 621 200 Q649 213 686 209 C735 204 748 196 790 201 L790 229 L10 229 Z"
+           fill="#f1e6cd"
+           stroke="none"
+           stroke-width="1"
+           opacity="1"
+           id="path2412" />
+        <clipPath
+           id="bank-outline">
+          <path
+             d="M10 53 C42 50 76 58 110 52 L144 55 L141 68 L145 75 L136 80 L135 93 L143 99 L140 107 L148 112 L141 119 L144 129 L134 132 L135 142 L127 146 L128 154 L145 160 L154 176 L177 187 L190 202 C225 209 249 209 280 206 S341 212 385 208 S462 194 481 202 Q497 210 529 209 C578 208 604 196 621 200 Q649 213 686 209 C735 204 748 196 790 201 L790 229 L10 229 Z"
+             id="path2416" />
+        </clipPath>
+        <g
+           clip-path="url(#bank-outline)"
+           id="g2445">
+          <path
+             d="M-88 231 C-32 225 -20 145 14 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2419" />
+          <path
+             d="M-63 231 C-7 225 5 145 39 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2421" />
+          <path
+             d="M-38 231 C18 225 30 145 64 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2423" />
+          <path
+             d="M-13 231 C43 225 55 145 89 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2425" />
+          <path
+             d="M12 231 C68 225 80 145 114 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2427" />
+          <path
+             d="M37 231 C93 225 105 145 139 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2429" />
+          <path
+             d="M62 231 C118 225 130 145 164 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2431" />
+          <path
+             d="M87 231 C143 225 155 145 189 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2433" />
+          <path
+             d="M112 231 C168 225 180 145 214 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2435" />
+          <path
+             d="M137 231 C193 225 205 145 239 125"
+             fill="none"
+             stroke="#bba881"
+             stroke-width="0.83"
+             opacity="1"
+             id="path2437" />
+          <path
+             d="M190 211 C250 219 253 204 360 215 S455 205 490 212 S550 218 603 209 Q676 226 791 208"
+             fill="none"
+             stroke="#cbb896"
+             stroke-width="0.77"
+             opacity="1"
+             id="path2439" />
+          <path
+             d="M190 217 C250 225 253 210 360 221 S455 211 490 218 S550 224 603 215 Q676 232 791 214"
+             fill="none"
+             stroke="#cbb896"
+             stroke-width="0.77"
+             opacity="1"
+             id="path2441" />
+          <path
+             d="M190 223 C250 231 253 216 360 227 S455 217 490 224 S550 230 603 221 Q676 238 791 220"
+             fill="none"
+             stroke="#cbb896"
+             stroke-width="0.77"
+             opacity="1"
+             id="path2443" />
+        </g>
+        <path
+           d="M10 53 C42 50 76 58 110 52 L144 55 L141 68 L145 75 L136 80 L135 93 L143 99 L140 107 L148 112 L141 119 L144 129 C106 123 58 136 10 130Z"
+           fill="#e2dac8"
+           stroke="none"
+           stroke-width="1"
+           opacity="1"
+           id="path2447" />
+        <path
+           d="M10 71 C57 75 101 65 142 69"
+           fill="none"
+           stroke="#a59881"
+           stroke-width="0.75"
+           opacity="1"
+           id="path2451" />
+        <path
+           d="M10 84 C57 88 101 78 135 82"
+           fill="none"
+           stroke="#a59881"
+           stroke-width="0.75"
+           opacity="1"
+           id="path2453" />
+        <path
+           d="M10 100 C57 104 101 94 143 98"
+           fill="none"
+           stroke="#a59881"
+           stroke-width="0.75"
+           opacity="1"
+           id="path2455" />
+        <path
+           d="M10 116 C57 120 101 110 144 114"
+           fill="none"
+           stroke="#a59881"
+           stroke-width="0.75"
+           opacity="1"
+           id="path2457" />
+        <path
+           d="M10 130 C58 136 106 123 144 129"
+           fill="none"
+           stroke="#725f45"
+           stroke-width="1"
+           opacity="1"
+           id="path2459" />
+        <path
+           d="M10 53 C42 50 76 58 110 52 L144 55 L141 64 L119 61 Q80 65 64 63 L40 60 L10 62Z"
+           fill="#917854"
+           stroke="none"
+           stroke-width="1"
+           opacity="1"
+           id="path2461" />
+        <g
+           transform="translate(16,53) scale(0.66)"
+           id="g2477">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2463" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2465" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2467" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2469" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2471" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2473" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2475" />
+        </g>
+        <g
+           transform="translate(28,52) scale(0.93)"
+           id="g2493">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2479" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2481" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2483" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2485" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2487" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2489" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2491" />
+        </g>
+        <g
+           transform="translate(35,53) scale(0.67)"
+           id="g2509">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2495" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2497" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2499" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2501" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2503" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2505" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2507" />
+        </g>
+        <g
+           transform="translate(50,53) scale(1.04)"
+           id="g2525">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2511" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2513" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2515" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2517" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2519" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2521" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2523" />
+        </g>
+        <g
+           transform="translate(64,55) scale(0.77)"
+           id="g2541">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2527" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2529" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2531" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2533" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2535" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2537" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2539" />
+        </g>
+        <g
+           transform="translate(74,55) scale(1.1)"
+           id="g2557">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2543" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2545" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2547" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2549" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2551" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2553" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2555" />
+        </g>
+        <g
+           transform="translate(89,54) scale(0.59)"
+           id="g2573">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2559" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2561" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2563" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2565" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2567" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2569" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2571" />
+        </g>
+        <g
+           transform="translate(102,53) scale(0.97)"
+           id="g2589">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2575" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2577" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2579" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2581" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2583" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2585" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2587" />
+        </g>
+        <g
+           transform="translate(117,54) scale(1.03)"
+           id="g2605">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2591" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2593" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2595" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2597" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2599" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2601" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2603" />
+        </g>
+        <g
+           transform="translate(133,55) scale(0.72)"
+           id="g2621">
+          <path
+             d="M0 0 Q-4 -6 -9 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2607" />
+          <path
+             d="M0 0 Q-3 -9 -6 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2609" />
+          <path
+             d="M0 0 Q-0.8 -5 -2 -8"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2611" />
+          <path
+             d="M0 0 Q-1 -12 3 -15"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2613" />
+          <path
+             d="M0 0 Q1 -6 4 -9"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2615" />
+          <path
+             d="M0 0 Q3 -9 10 -12"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2617" />
+          <path
+             d="M0 0 Q3 -3 10 -6"
+             fill="none"
+             stroke="#687747"
+             stroke-width="1.0"
+             opacity="1"
+             id="path2619" />
+        </g>
+        <path
+           d="M24 54 l-1 9 3 4 -4 9 M26 67 l5 1 2 4"
+           fill="none"
+           stroke="#6f5335"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2623" />
+        <path
+           d="M56 54 l-1 9 3 4 -4 9 M58 67 l5 1 2 4"
+           fill="none"
+           stroke="#6f5335"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2625" />
+        <path
+           d="M73 54 l-1 9 3 4 -4 9 M75 67 l5 1 2 4"
+           fill="none"
+           stroke="#6f5335"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2627" />
+        <path
+           d="M103 54 l-1 9 3 4 -4 9 M105 67 l5 1 2 4"
+           fill="none"
+           stroke="#6f5335"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2629" />
+        <path
+           d="M131 54 l-1 9 3 4 -4 9 M133 67 l5 1 2 4"
+           fill="none"
+           stroke="#6f5335"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2631" />
+        <path
+           d="M10 53 C42 50 76 58 110 52 L144 55 L141 68 L145 75 L136 80 L135 93 L143 99 L140 107 L148 112 L141 119 L144 129 L134 132 L135 142 L127 146 L128 154 L145 160 L154 176 L177 187 L190 202 C225 209 249 209 280 206 S341 212 385 208 S462 194 481 202 Q497 210 529 209 C578 208 604 196 621 200 Q649 213 686 209 C735 204 748 196 790 201"
+           fill="none"
+           stroke="#64543f"
+           stroke-width="1.28"
+           opacity="1"
+           id="path2633" />
+        <path
+           d="M10 53 L10 229 H790 V201"
+           fill="none"
+           stroke="#64543f"
+           stroke-width="0.83"
+           opacity="1"
+           id="path2635" />
+        <path
+           d="M155 106L172 110L167 129L151 124Z"
+           fill="#dbd1bd"
+           stroke="#806e51"
+           stroke-width="0.87"
+           opacity="1"
+           id="path2637" />
+        <path
+           d="M143 139L159 136L164 155L145 157Z"
+           fill="#e3d7bf"
+           stroke="#806e51"
+           stroke-width="0.87"
+           opacity="1"
+           id="path2641" />
+        <path
+           d="M164 157L185 149L194 162L186 178L163 172Z"
+           fill="#e3d7bf"
+           stroke="#806e51"
+           stroke-width="0.87"
+           opacity="1"
+           id="path2645" />
+        <path
+           d="M184 185L201 170L215 185L209 199L197 195Z"
+           fill="#ebe0cc"
+           stroke="#806e51"
+           stroke-width="0.87"
+           opacity="1"
+           id="path2649" />
+        <path
+           d="M154 115L165 118"
+           fill="none"
+           stroke="#a39070"
+           stroke-width="0.92"
+           opacity="1"
+           id="path2653" />
+        <path
+           d="M144 145L155 148"
+           fill="none"
+           stroke="#a39070"
+           stroke-width="0.92"
+           opacity="1"
+           id="path2655" />
+        <path
+           d="M168 164L179 167"
+           fill="none"
+           stroke="#a39070"
+           stroke-width="0.92"
+           opacity="1"
+           id="path2657" />
+        <path
+           d="M190 185L201 188"
+           fill="none"
+           stroke="#a39070"
+           stroke-width="0.92"
+           opacity="1"
+           id="path2659" />
+        <circle
+           cx="157"
+           cy="83"
+           r="2.4"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2661" />
+        <circle
+           cx="169"
+           cy="98"
+           r="2.2"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2663" />
+        <circle
+           cx="179"
+           cy="117"
+           r="2"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2665" />
+        <circle
+           cx="174"
+           cy="135"
+           r="1.6"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2667" />
+        <circle
+           cx="166"
+           cy="143"
+           r="2.4"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2669" />
+        <circle
+           cx="189"
+           cy="137"
+           r="1.8"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2671" />
+        <circle
+           cx="193"
+           cy="149"
+           r="2.8"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2673" />
+        <circle
+           cx="202"
+           cy="165"
+           r="1.8"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2675" />
+        <circle
+           cx="223"
+           cy="170"
+           r="1.7"
+           fill="#c7b693"
+           stroke="#79664a"
+           stroke-width="0.56"
+           id="circle2677" />
+        <rect
+           x="26.5"
+           y="79"
+           width="91"
+           height="31"
+           rx="0"
+           stroke="none"
+           stroke-width="0.8"
+           fill="#e2dac8"
+           id="rect2679" />
+        <rect
+           x="18.5"
+           y="162"
+           width="107"
+           height="31"
+           rx="0"
+           stroke="none"
+           stroke-width="0.8"
+           fill="#f1e6cd"
+           id="rect2683" />
+        <path
+           d="M10 96Q57 86 99 101L109 141 92 174 127 229H10Z"
+           fill="#add1df"
+           opacity=".8"
+           id="path163" />
+        <path
+           d="M10 96Q57 86 99 101L109 141 92 174 127 229"
+           fill="none"
+           stroke="#477a8f"
+           stroke-width="1.25"
+           stroke-dasharray="4 3"
+           id="path165" />
+        <path
+           d="M104 85Q142 68 174 105T220 168"
+           fill="none"
+           stroke="#894628"
+           stroke-width="2"
+           marker-end="url(#arrow2)"
+           id="path167" />
+        <ellipse
+           cx="102"
+           cy="84"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse169" />
+        <ellipse
+           cx="126"
+           cy="120"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse171" />
+        <ellipse
+           cx="99"
+           cy="165"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse173" />
+        <ellipse
+           cx="171"
+           cy="87"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse175" />
+        <ellipse
+           cx="196"
+           cy="135"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse177" />
+        <ellipse
+           cx="229"
+           cy="174"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse179" />
+        <ellipse
+           cx="205"
+           cy="163"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse181" />
+        <ellipse
+           cx="233"
+           cy="195"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse183" />
+        <ellipse
+           cx="151"
+           cy="142"
+           rx="2.25"
+           ry="2.25"
+           fill="#755238"
+           stroke="white"
+           stroke-width=".48"
+           id="ellipse185" />
+      </g>
     </g>
-    <g fill="#173e45">
-      <text x="236" y="144">Thaw &amp; erosion</text>
-      <text x="348" y="179">Mixing</text>
-      <text x="495" y="119" text-anchor="middle">Dam construction</text>
-      <text x="550" y="310" text-anchor="middle" fill="#493625">Reworking</text>
-      <text x="677" y="310" text-anchor="middle" fill="#493625">Burial</text>
-      <text x="890" y="209" text-anchor="middle">Export</text>
-      <text x="630" y="157" text-anchor="middle" fill="#843e29">CO&#8322;</text>
+    <g
+       id="impoundment"
+       transform="translate(180 13) scale(.54 .936)">
+      <path
+         d="M14 116C75 125 119 165 191 170Q235 174 269 176L386 180V202H14Z"
+         fill="#e7cb92"
+         stroke="#725d43"
+         stroke-width="1.25"
+         id="path190" />
+      <path
+         d="M14 139C88 146 127 185 200 185L386 193M14 154C88 161 110 189 182 194L331 202"
+         fill="none"
+         stroke="#ae8c58"
+         stroke-width="0.9"
+         id="path192" />
+      <path
+         d="M14 112Q68 114 96 132T177 152L241 154 241 181 186 179C114 176 77 135 14 127Z"
+         fill="#e5dfd1"
+         stroke="#5f5545"
+         stroke-width="1.05"
+         id="path194" />
+      <path
+         d="M14 116Q54 117 94 140T179 159L242 164 M14 121Q48 122 94 147T173 166L240 171"
+         fill="none"
+         stroke="#9e917e"
+         stroke-width="0.9"
+         id="path196" />
+      <path
+         d="M14 85H242V154L177 152Q124 149 96 132T14 112Z"
+         fill="#49adda"
+         stroke="#375876"
+         stroke-width="1.1"
+         id="path198" />
+      <path
+         d="M267 146H386V180L262 176Z"
+         fill="#49adda"
+         stroke="#375876"
+         stroke-width="1.1"
+         id="path200" />
+      <path
+         d="M22 91H84M110 91H190M193 91H229M294 151H356M362 151H383"
+         fill="none"
+         stroke="white"
+         stroke-width="0.8"
+         id="path202" />
+      <path
+         d="M232 74H251L254 104 282 183H229Z"
+         fill="#d9dad7"
+         stroke="#1f1e1d"
+         stroke-width="1.5"
+         id="path204" />
+      <path
+         d="M242 75V104L263 183M232 102H253M232 134H263M230 166H276"
+         fill="none"
+         stroke="#8e918c"
+         stroke-width="1"
+         id="path206" />
+      <path
+         d="M228 121H247L291 152V164L241 131H228"
+         fill="#49adda"
+         stroke="#375876"
+         stroke-width="1.2"
+         id="path208" />
+      <path
+         d="M287 150L294 152M285 160L297 164M289 156H304"
+         fill="none"
+         stroke="#49adda"
+         stroke-width="4"
+         id="path210" />
+      <ellipse
+         cx="41"
+         cy="107"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse212" />
+      <ellipse
+         cx="73"
+         cy="109"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse214" />
+      <ellipse
+         cx="97"
+         cy="123"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse216" />
+      <ellipse
+         cx="108"
+         cy="99"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse218" />
+      <ellipse
+         cx="133"
+         cy="114"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse220" />
+      <ellipse
+         cx="162"
+         cy="128"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse222" />
+      <ellipse
+         cx="202"
+         cy="103"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse224" />
+      <ellipse
+         cx="210"
+         cy="137"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse226" />
+      <ellipse
+         cx="205"
+         cy="159"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse228" />
+      <ellipse
+         cx="166"
+         cy="161"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse230" />
+      <ellipse
+         cx="143"
+         cy="155"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse232" />
+      <ellipse
+         cx="113"
+         cy="155"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse234" />
+      <ellipse
+         cx="82"
+         cy="133"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse236" />
+      <ellipse
+         cx="314"
+         cy="169"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse238" />
+      <ellipse
+         cx="365"
+         cy="157"
+         rx="3.9"
+         ry="2.25"
+         fill="#755238"
+         stroke="white"
+         stroke-width=".48"
+         id="ellipse240" />
+      <path
+         d="M24 98H89"
+         fill="none"
+         stroke="#1f1e1d"
+         stroke-width="1.6"
+         marker-end="url(#arrow3)"
+         id="path242" />
+      <path
+         d="M131 121V147M178 113V148"
+         fill="none"
+         stroke="#894628"
+         stroke-width="1.6"
+         marker-end="url(#arrow2)"
+         stroke-dasharray="4 3"
+         id="path244" />
+      <path
+         d="M193 126H244L293 158H359"
+         fill="none"
+         stroke="#1f1e1d"
+         stroke-width="1.6"
+         marker-end="url(#arrow3)"
+         id="path246" />
     </g>
+    <g
+       id="source-labels">
+      <text
+         x="13"
+         y="25"
+         font-family="Arial, sans-serif"
+         font-size="17"
+         fill="#1f1e1d"
+         id="text253"><tspan
+           font-weight="700"
+           id="tspan249">Source:</tspan><tspan
+           dx="5"
+           id="tspan251">carbon in changing landscapes</tspan></text>
+      <text
+         x="89"
+         y="60"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text255">Permafrost thaw</text>
+      <text
+         x="286"
+         y="60"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text257">Dam construction</text>
+      <text
+         x="230"
+         y="87"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="13.2"
+         fill="#375876"
+         font-weight="400"
+         id="text259">Reservoir</text>
+      <text
+         x="355"
+         y="134"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="13.6"
+         fill="#1f1e1d"
+         font-weight="400"
+         id="text261">Export</text>
+      <path
+         d="M355 138V147"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path263" />
+      <text
+         x="92"
+         y="233"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14.7"
+         fill="#1f1e1d"
+         font-weight="400"
+         id="text265">Carbon mobilization</text>
+      <path
+         d="M109 216L128 173"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path267" />
+      <circle
+         cx="128"
+         cy="173"
+         r="2.4"
+         fill="#4d4c48"
+         id="circle269" />
+      <text
+         x="290"
+         y="233"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14.7"
+         fill="#1f1e1d"
+         font-weight="400"
+         id="text271">Sediment retention</text>
+      <path
+         d="M277 216L253 166"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path273" />
+      <circle
+         cx="253"
+         cy="166"
+         r="2.4"
+         fill="#4d4c48"
+         id="circle275" />
+    </g>
+  </g>
+  <g
+     id="mud"
+     transform="translate(400)">
+    <rect
+       width="400"
+       height="250"
+       fill="#ffffff"
+       id="rect279"
+       x="0"
+       y="0" />
+    <g
+       id="particles"
+       transform="matrix(0.92,0,0,0.92,-164,13)">
+      <g
+         transform="matrix(0.27732838,0.08478779,-0.08478779,0.27732838,201,122)"
+         id="piece-175-g2219159">
+        <polygon
+           points="38,12 -18,20 -32,0 20,-5 "
+           fill="#aaa79b"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-175-polygon2219133" />
+        <line
+           x1="-21"
+           y1="7"
+           x2="23"
+           y2="2"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-175-line2219135" />
+        <polygon
+           points="38,7 -18,15 -32,-5 20,-10 "
+           fill="#c6c2b5"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-175-polygon2219137" />
+        <line
+           x1="-21"
+           y1="2"
+           x2="23"
+           y2="-3"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-175-line2219139" />
+        <polygon
+           points="38,2 -18,10 -32,-10 20,-15 "
+           fill="#e2ded2"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-175-polygon2219141" />
+        <line
+           x1="-21"
+           y1="-3"
+           x2="23"
+           y2="-8"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-175-line2219143" />
+        <rect
+           x="-16"
+           y="-10"
+           width="32"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.45"
+           transform="rotate(-5,0,-7.5)"
+           id="piece-175-rect2219145" />
+        <rect
+           x="0"
+           y="5"
+           width="28"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.35"
+           transform="rotate(-5,14,7.5)"
+           id="piece-175-rect2219147" />
+        <circle
+           cx="-23"
+           cy="-1"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-175-circle2219149" />
+        <circle
+           cx="16"
+           cy="-5"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-175-circle2219151" />
+        <circle
+           cx="28"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-175-circle2219153" />
+        <circle
+           cx="-10"
+           cy="9"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-175-circle2219155" />
+        <circle
+           cx="5"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-175-circle2219157" />
+      </g>
+      <g
+         transform="matrix(0.45603899,-0.11370329,0.11370329,0.45603899,250,105)"
+         id="piece-176-g2219259">
+        <polygon
+           points="-12,21 -27,3 -18,-12 8,-22 27,-6 18,17 "
+           fill="#d6d0bf"
+           stroke="#55524c"
+           stroke-width="1.1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-176-polygon2219245" />
+        <polygon
+           points="1,3 -18,-12 8,-22 27,-6 "
+           fill="#efe9d9"
+           stroke="#55524c"
+           stroke-width="0.8"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-176-polygon2219247" />
+        <polygon
+           points="18,17 1,3 27,-6 "
+           fill="#b9b19e"
+           stroke="#55524c"
+           stroke-width="0.8"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-176-polygon2219249" />
+        <rect
+           x="-10"
+           y="-4"
+           width="20"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.38"
+           transform="rotate(-15,0,-1.5)"
+           id="piece-176-rect2219251" />
+        <circle
+           cx="-10"
+           cy="4"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-176-circle2219253" />
+        <circle
+           cx="8"
+           cy="-8"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-176-circle2219255" />
+        <circle
+           cx="15"
+           cy="5"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-176-circle2219257" />
+      </g>
+      <g
+         transform="matrix(0.35383276,-0.10817753,0.10817753,0.35383276,248,148)"
+         id="piece-177-g2219159">
+        <polygon
+           points="38,12 -18,20 -32,0 20,-5 "
+           fill="#aaa79b"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-177-polygon2219133" />
+        <line
+           x1="-21"
+           y1="7"
+           x2="23"
+           y2="2"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-177-line2219135" />
+        <polygon
+           points="38,7 -18,15 -32,-5 20,-10 "
+           fill="#c6c2b5"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-177-polygon2219137" />
+        <line
+           x1="-21"
+           y1="2"
+           x2="23"
+           y2="-3"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-177-line2219139" />
+        <polygon
+           points="38,2 -18,10 -32,-10 20,-15 "
+           fill="#e2ded2"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-177-polygon2219141" />
+        <line
+           x1="-21"
+           y1="-3"
+           x2="23"
+           y2="-8"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-177-line2219143" />
+        <rect
+           x="-16"
+           y="-10"
+           width="32"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.45"
+           transform="rotate(-5,0,-7.5)"
+           id="piece-177-rect2219145" />
+        <rect
+           x="0"
+           y="5"
+           width="28"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.35"
+           transform="rotate(-5,14,7.5)"
+           id="piece-177-rect2219147" />
+        <circle
+           cx="-23"
+           cy="-1"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-177-circle2219149" />
+        <circle
+           cx="16"
+           cy="-5"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-177-circle2219151" />
+        <circle
+           cx="28"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-177-circle2219153" />
+        <circle
+           cx="-10"
+           cy="9"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-177-circle2219155" />
+        <circle
+           cx="5"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-177-circle2219157" />
+      </g>
+      <g
+         transform="matrix(0.32225828,0.20136932,-0.20136932,0.32225828,303,121)"
+         id="piece-178-g2219159">
+        <polygon
+           points="38,12 -18,20 -32,0 20,-5 "
+           fill="#aaa79b"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-178-polygon2219133" />
+        <line
+           x1="-21"
+           y1="7"
+           x2="23"
+           y2="2"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-178-line2219135" />
+        <polygon
+           points="38,7 -18,15 -32,-5 20,-10 "
+           fill="#c6c2b5"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-178-polygon2219137" />
+        <line
+           x1="-21"
+           y1="2"
+           x2="23"
+           y2="-3"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-178-line2219139" />
+        <polygon
+           points="38,2 -18,10 -32,-10 20,-15 "
+           fill="#e2ded2"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-178-polygon2219141" />
+        <line
+           x1="-21"
+           y1="-3"
+           x2="23"
+           y2="-8"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-178-line2219143" />
+        <rect
+           x="-16"
+           y="-10"
+           width="32"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.45"
+           transform="rotate(-5,0,-7.5)"
+           id="piece-178-rect2219145" />
+        <rect
+           x="0"
+           y="5"
+           width="28"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.35"
+           transform="rotate(-5,14,7.5)"
+           id="piece-178-rect2219147" />
+        <circle
+           cx="-23"
+           cy="-1"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-178-circle2219149" />
+        <circle
+           cx="16"
+           cy="-5"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-178-circle2219151" />
+        <circle
+           cx="28"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-178-circle2219153" />
+        <circle
+           cx="-10"
+           cy="9"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-178-circle2219155" />
+        <circle
+           cx="5"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-178-circle2219157" />
+      </g>
+      <g
+         transform="matrix(0.30641778,0.25711504,-0.25711504,0.30641778,302,175)"
+         id="piece-179-g2219271">
+        <polygon
+           points="-11,18 -24,2 -16,-10 0,-21 20,-9 14,13 "
+           fill="#eeeae1"
+           stroke="#56534e"
+           stroke-width="1.1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-179-polygon2219261" />
+        <line
+           x1="0"
+           y1="-21"
+           x2="1"
+           y2="11"
+           stroke="#9b958a"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-179-line2219263" />
+        <line
+           x1="-24"
+           y1="2"
+           x2="14"
+           y2="13"
+           stroke="#9b958a"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-179-line2219265" />
+        <circle
+           cx="-8"
+           cy="0"
+           r="1.4"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="0.8"
+           id="piece-179-circle2219267" />
+        <circle
+           cx="9"
+           cy="3"
+           r="1.4"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="0.8"
+           id="piece-179-circle2219269" />
+      </g>
+      <g
+         transform="matrix(0.31384865,0.10197561,-0.10197561,0.31384865,342,150)"
+         id="piece-180-g2219259">
+        <polygon
+           points="-12,21 -27,3 -18,-12 8,-22 27,-6 18,17 "
+           fill="#d6d0bf"
+           stroke="#55524c"
+           stroke-width="1.1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-180-polygon2219245" />
+        <polygon
+           points="1,3 -18,-12 8,-22 27,-6 "
+           fill="#efe9d9"
+           stroke="#55524c"
+           stroke-width="0.8"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-180-polygon2219247" />
+        <polygon
+           points="18,17 1,3 27,-6 "
+           fill="#b9b19e"
+           stroke="#55524c"
+           stroke-width="0.8"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-180-polygon2219249" />
+        <rect
+           x="-10"
+           y="-4"
+           width="20"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.38"
+           transform="rotate(-15,0,-1.5)"
+           id="piece-180-rect2219251" />
+        <circle
+           cx="-10"
+           cy="4"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-180-circle2219253" />
+        <circle
+           cx="8"
+           cy="-8"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-180-circle2219255" />
+        <circle
+           cx="15"
+           cy="5"
+           r="1.7"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-180-circle2219257" />
+      </g>
+      <g
+         transform="matrix(0.23635386,0.04167556,-0.04167556,0.23635386,262,188)"
+         id="piece-181-g2219215">
+        <polygon
+           points="38,12 -18,20 -32,0 20,-5 "
+           fill="#aaa79b"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-181-polygon2219189" />
+        <line
+           x1="-21"
+           y1="7"
+           x2="23"
+           y2="2"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-181-line2219191" />
+        <polygon
+           points="38,7 -18,15 -32,-5 20,-10 "
+           fill="#c6c2b5"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-181-polygon2219193" />
+        <line
+           x1="-21"
+           y1="2"
+           x2="23"
+           y2="-3"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-181-line2219195" />
+        <polygon
+           points="38,2 -18,10 -32,-10 20,-15 "
+           fill="#e2ded2"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-181-polygon2219197" />
+        <line
+           x1="-21"
+           y1="-3"
+           x2="23"
+           y2="-8"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-181-line2219199" />
+        <rect
+           x="-16"
+           y="-10"
+           width="32"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.45"
+           transform="rotate(-5,0,-7.5)"
+           id="piece-181-rect2219201" />
+        <rect
+           x="0"
+           y="5"
+           width="28"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.35"
+           transform="rotate(-5,14,7.5)"
+           id="piece-181-rect2219203" />
+        <circle
+           cx="-23"
+           cy="-1"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-181-circle2219205" />
+        <circle
+           cx="16"
+           cy="-5"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-181-circle2219207" />
+        <circle
+           cx="28"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-181-circle2219209" />
+        <circle
+           cx="-10"
+           cy="9"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-181-circle2219211" />
+        <circle
+           cx="5"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-181-circle2219213" />
+      </g>
+      <g
+         transform="matrix(0.29130471,-0.10602624,0.10602624,0.29130471,353,102)"
+         id="piece-182-g2219159">
+        <polygon
+           points="38,12 -18,20 -32,0 20,-5 "
+           fill="#aaa79b"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-182-polygon2219133" />
+        <line
+           x1="-21"
+           y1="7"
+           x2="23"
+           y2="2"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-182-line2219135" />
+        <polygon
+           points="38,7 -18,15 -32,-5 20,-10 "
+           fill="#c6c2b5"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-182-polygon2219137" />
+        <line
+           x1="-21"
+           y1="2"
+           x2="23"
+           y2="-3"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-182-line2219139" />
+        <polygon
+           points="38,2 -18,10 -32,-10 20,-15 "
+           fill="#e2ded2"
+           stroke="#54514b"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-182-polygon2219141" />
+        <line
+           x1="-21"
+           y1="-3"
+           x2="23"
+           y2="-8"
+           stroke="#8a867b"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-182-line2219143" />
+        <rect
+           x="-16"
+           y="-10"
+           width="32"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.45"
+           transform="rotate(-5,0,-7.5)"
+           id="piece-182-rect2219145" />
+        <rect
+           x="0"
+           y="5"
+           width="28"
+           height="5"
+           rx="2"
+           fill="#7b3f1d"
+           opacity="0.35"
+           transform="rotate(-5,14,7.5)"
+           id="piece-182-rect2219147" />
+        <circle
+           cx="-23"
+           cy="-1"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-182-circle2219149" />
+        <circle
+           cx="16"
+           cy="-5"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-182-circle2219151" />
+        <circle
+           cx="28"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-182-circle2219153" />
+        <circle
+           cx="-10"
+           cy="9"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-182-circle2219155" />
+        <circle
+           cx="5"
+           cy="2"
+           r="1.8"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.6"
+           opacity="1"
+           id="piece-182-circle2219157" />
+      </g>
+      <g
+         transform="matrix(0.19607013,0.3137778,-0.3137778,0.19607013,281,147)"
+         id="piece-183-g2219062">
+        <polygon
+           points="-18,-4 16,-6 21,3 -12,8 "
+           fill="#7b5a35"
+           stroke="#4b321a"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-183-polygon2219058" />
+        <line
+           x1="-12"
+           y1="1"
+           x2="14"
+           y2="-2"
+           stroke="#4b321a"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-183-line2219060" />
+      </g>
+      <g
+         transform="matrix(-0.14984264,0.37087354,-0.37087354,-0.14984264,219,155)"
+         id="piece-184-g2219078">
+        <path
+           d="m -22,0 c 12,-6 21,6 34,1 13,-5 12,-3 23,2"
+           fill="none"
+           stroke="#6b4a25"
+           stroke-width="4"
+           stroke-linecap="round"
+           id="piece-184-path2219074" />
+        <path
+           d="M -2,4 C 3,10 8,14 16,19"
+           fill="none"
+           stroke="#6b4a25"
+           stroke-width="1.6"
+           stroke-linecap="round"
+           id="piece-184-path2219076" />
+      </g>
+      <g
+         transform="matrix(-0.31875552,0.08541028,-0.08541028,-0.31875552,313,99)"
+         id="piece-185-g2219098">
+        <polygon
+           points="-18,-4 16,-6 21,3 -12,8 "
+           fill="#7b5a35"
+           stroke="#4b321a"
+           stroke-width="1"
+           opacity="1"
+           stroke-linejoin="round"
+           id="piece-185-polygon2219094" />
+        <line
+           x1="-12"
+           y1="1"
+           x2="14"
+           y2="-2"
+           stroke="#4b321a"
+           stroke-width="0.8"
+           stroke-linecap="round"
+           opacity="1"
+           id="piece-185-line2219096" />
+      </g>
+      <g
+         transform="matrix(0.18595204,-0.39877543,0.39877543,0.18595204,343,183)"
+         id="piece-186-g2219106">
+        <path
+           d="m -22,0 c 12,-6 21,6 34,1 13,-5 12,-3 23,2"
+           fill="none"
+           stroke="#6b4a25"
+           stroke-width="4"
+           stroke-linecap="round"
+           id="piece-186-path2219102" />
+        <path
+           d="M -2,4 C 3,10 8,14 16,19"
+           fill="none"
+           stroke="#6b4a25"
+           stroke-width="1.6"
+           stroke-linecap="round"
+           id="piece-186-path2219104" />
+      </g>
+      <circle
+         cx="210"
+         cy="105"
+         r="2.7"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2792" />
+      <circle
+         cx="233"
+         cy="130"
+         r="2.3"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2794" />
+      <circle
+         cx="233"
+         cy="172"
+         r="2.7"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2796" />
+      <circle
+         cx="297"
+         cy="101"
+         r="2.0999999"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2798" />
+      <circle
+         cx="315"
+         cy="156"
+         r="2.3"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2800" />
+      <circle
+         cx="314"
+         cy="162"
+         r="1.4"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2802" />
+      <circle
+         cx="329"
+         cy="165"
+         r="2.0999999"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2804" />
+      <circle
+         cx="367"
+         cy="113"
+         r="1.9"
+         fill="#7b3f1d"
+         stroke="#64351a"
+         stroke-width="0.44"
+         id="circle2806" />
+      <g
+         transform="matrix(0.49097568,1.0066493,-1.0066493,0.49097568,206,140)"
+         id="g2812">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2808" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2810" />
+      </g>
+      <g
+         transform="matrix(1.0066493,-0.49097568,0.49097568,1.0066493,237,101)"
+         id="g2818">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2814" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2816" />
+      </g>
+      <g
+         transform="matrix(1.0651833,0.34609903,-0.34609903,1.0651833,258,163)"
+         id="g2824">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2820" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2822" />
+      </g>
+      <g
+         transform="matrix(0.91745029,0.64240561,-0.64240561,0.91745029,270,123)"
+         id="g2830">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2826" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2828" />
+      </g>
+      <g
+         transform="matrix(1.0994224,-0.21370607,0.21370607,1.0994224,283,103)"
+         id="g2836">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2832" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2834" />
+      </g>
+      <g
+         transform="matrix(0.09761443,1.1157381,-1.1157381,0.09761443,281,171)"
+         id="g2842">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2838" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2840" />
+      </g>
+      <g
+         transform="matrix(0.99792731,-0.50846936,0.50846936,0.99792731,297,145)"
+         id="g2848">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2844" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2846" />
+      </g>
+      <g
+         transform="matrix(0.67403283,0.89447177,-0.89447177,0.67403283,313,121)"
+         id="g2854">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2850" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2852" />
+      </g>
+      <g
+         transform="matrix(1.0955253,0.23286109,-0.23286109,1.0955253,333,133)"
+         id="g2860">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2856" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2858" />
+      </g>
+      <g
+         transform="matrix(1.0912945,0.25194518,-0.25194518,1.0912945,335,139)"
+         id="g2866">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2862" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2864" />
+      </g>
+      <g
+         transform="matrix(0.41955938,1.0384459,-1.0384459,0.41955938,325,184)"
+         id="g2872">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2868" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2870" />
+      </g>
+      <g
+         transform="matrix(1.0651833,-0.34609903,0.34609903,1.0651833,363,145)"
+         id="g2878">
+        <rect
+           x="-4.25"
+           y="-2.03"
+           width="8.5"
+           height="4.0599999"
+           rx="2.03"
+           stroke="#2a2a2a"
+           stroke-width="0.55"
+           fill="#656262"
+           id="rect2874" />
+        <path
+           d="M -2,-0.6 H 1.2"
+           fill="none"
+           stroke="#f2f1ec"
+           stroke-width="0.55"
+           opacity="1"
+           id="path2876" />
+      </g>
+    </g>
+    <g
+       id="aggregate"
+       transform="translate(-374,7)">
+      <g
+         id="Suspended-floc-floc"
+         transform="matrix(0.768,0,0,0.768,681,139)">
+        <polygon
+           points="0,-63 19.3,-72 35.9,-62.2 43,-43 62.7,-36.2 58.4,-15.7 69.2,0 68.9,18.5 62.6,36.2 53,53 35.7,61.8 19.3,72.1 0,58.5 -17.2,64.1 -37.5,64.9 -49.3,49.3 -64.3,37.1 -58,15.5 -66.4,0 -60.3,-16.2 -58.7,-33.9 -48.3,-48.3 -29.1,-50.4 -16,-59.8 "
+           fill="#d2c4a5"
+           stroke="#8b7b5b"
+           stroke-width="1.2"
+           stroke-linejoin="round"
+           id="Suspended-floc-polygon169667-6"
+           transform="translate(0,-1.3542424)" />
+        <path
+           d="M 69.2,-1.3542424"
+           fill="none"
+           stroke="#8b7b5b"
+           opacity="0"
+           id="Suspended-floc-path169669-3" />
+        <ellipse
+           cx="-29.157393"
+           cy="-12.224286"
+           rx="13"
+           ry="8"
+           transform="rotate(15)"
+           fill="#ffffff"
+           stroke="#898880"
+           stroke-width="0.8"
+           opacity="0.9"
+           id="Suspended-floc-ellipse169671-4" />
+        <ellipse
+           cx="22.08301"
+           cy="-16.815508"
+           rx="11"
+           ry="7"
+           transform="rotate(-20)"
+           fill="#ffffff"
+           stroke="#898880"
+           stroke-width="0.8"
+           opacity="0.9"
+           id="Suspended-floc-ellipse169673-1" />
+        <ellipse
+           cx="33.883965"
+           cy="5.3812914"
+           rx="14"
+           ry="8"
+           transform="rotate(20)"
+           fill="#ffffff"
+           stroke="#898880"
+           stroke-width="0.8"
+           opacity="0.9"
+           id="Suspended-floc-ellipse169675-1" />
+        <ellipse
+           cx="-22.353527"
+           cy="23.115282"
+           rx="12"
+           ry="7"
+           transform="rotate(-10)"
+           fill="#ffffff"
+           stroke="#898880"
+           stroke-width="0.8"
+           opacity="0.9"
+           id="Suspended-floc-ellipse169677-9" />
+        <ellipse
+           cx="0"
+           cy="6.6457577"
+           rx="9"
+           ry="6"
+           fill="#ffffff"
+           stroke="#898880"
+           stroke-width="0.8"
+           opacity="0.9"
+           id="Suspended-floc-ellipse169679-3" />
+        <path
+           d="m -7.5,-8.1542424 q 13.2,13.4 43.8,43.8000004"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169681-0" />
+        <path
+           d="M 23.7,-3.9542424 Q 32.6,-17.554242 39.1,-41.654242"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169683-5" />
+        <path
+           d="m 12.1,40.045758 q 32,-36.9000004 40.5,-61.8"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169685-5" />
+        <path
+           d="m -10.9,11.645758 q 2.8,2.3 17.5,-1.7000004"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169687-7" />
+        <path
+           d="M 26.2,-0.75424242 Q 17.2,-12.854242 -10.9,-23.754242"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169689-3" />
+        <path
+           d="M -17.6,38.745758 Q -0.9,5.1457576 -12.6,0.14575758"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169691-0" />
+        <path
+           d="m 0,-12.254242 q 9.4,-12 26.8,-28.7"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169693-3" />
+        <path
+           d="M 18.7,-0.25424242 Q 27,14.945758 53.5,14.845758"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169695-9" />
+        <path
+           d="m 24,-12.654242 q 1.4,9.0999996 1.3,1.7"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169697-3" />
+        <path
+           d="m 37.6,28.945758 q -33,-27.4000004 -38.1,-81.6"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169699-1" />
+        <path
+           d="m 33,19.945758 q -35.9,24.8 -62.2,24.2"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169701-9" />
+        <path
+           d="m -24.2,-8.4542424 q -4.1,1.6 17.1,24.2000004"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169703-1" />
+        <path
+           d="m -6.6,-17.854242 q 24.1,9.0999994 18.9,16.1999996"
+           fill="none"
+           stroke="#6f8f3a"
+           stroke-width="2"
+           opacity="0.75"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path169705-4" />
+        <circle
+           cx="-18.200836"
+           cy="10.867135"
+           r="1.9467981"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169707-7" />
+        <g
+           transform="matrix(-0.29816751,0.08049374,-0.08049374,-0.29816751,-7.0072452,2.3978745)"
+           id="Suspended-floc-g169735-2">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169709-1" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169711-4" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169713-4" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169715-5" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169717-6" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169719-5" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169721-3" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169723-1" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169725-6" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169727-9" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169729-7" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169731-3" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169733-0" />
+        </g>
+        <circle
+           cx="7.6110058"
+           cy="-13.61303"
+           r="2.1564791"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169737-1" />
+        <g
+           transform="matrix(0.07595647,0.36421612,-0.36421612,0.07595647,2.9621355,-13.520693)"
+           id="Suspended-floc-g169765-6">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169739-4" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169741-3" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169743-2" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169745-5" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169747-9" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169749-0" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169751-2" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169753-0" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169755-1" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169757-0" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169759-1" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169761-7" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169763-3" />
+        </g>
+        <circle
+           cx="-9.5797319"
+           cy="31.764666"
+           r="2.5712092"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169767-2" />
+        <g
+           transform="matrix(-0.17981288,0.20459817,-0.20459817,-0.17981288,-34.783311,9.0981956)"
+           id="Suspended-floc-g169783-8">
+          <polygon
+             points="-18,-12 8,-22 27,-6 18,17 -12,21 -27,3 "
+             fill="#d6d0bf"
+             stroke="#55524c"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169769-9" />
+          <polygon
+             points="1,3 -18,-12 8,-22 27,-6 "
+             fill="#efe9d9"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169771-4" />
+          <polygon
+             points="27,-6 18,17 1,3 "
+             fill="#b9b19e"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169773-0" />
+          <line
+             x1="-12"
+             y1="5"
+             x2="16"
+             y2="-3"
+             stroke="#8f8879"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169775-3" />
+          <circle
+             cx="-10"
+             cy="4"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169777-7" />
+          <circle
+             cx="6"
+             cy="-8"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169779-9" />
+          <circle
+             cx="15"
+             cy="5"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169781-9" />
+        </g>
+        <circle
+           cx="-12.868715"
+           cy="7.5351658"
+           r="2.551779"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169785-3" />
+        <g
+           transform="matrix(0.13072451,0.2351183,-0.2351183,0.13072451,-25.767622,-27.76612)"
+           id="Suspended-floc-g169813-5">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169787-1" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169789-8" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169791-0" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169793-4" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169795-0" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169797-7" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169799-8" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169801-2" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169803-5" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169805-5" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169807-7" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169809-1" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169811-0" />
+        </g>
+        <g
+           transform="matrix(0.10676227,0.22935699,-0.22935699,0.10676227,10.853102,-54.571378)"
+           id="Suspended-floc-g169817-6">
+          <polygon
+             points="-9,-5 3,-10 11,-2 7,9 -5,10 -12,2 "
+             fill="#8a5b35"
+             stroke="#4c2c16"
+             stroke-width="0.9"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169815-7" />
+        </g>
+        <g
+           transform="matrix(-0.25254001,0.2376908,-0.2376908,-0.25254001,-15.366872,-43.700419)"
+           id="Suspended-floc-g169845-1">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169819-8" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169821-6" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169823-7" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169825-3" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169827-3" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169829-5" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169831-5" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169833-2" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169835-0" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169837-2" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169839-7" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169841-4" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169843-3" />
+        </g>
+        <g
+           transform="matrix(-0.15077123,0.13313545,-0.13313545,-0.15077123,-6.9717256,34.158827)"
+           id="Suspended-floc-g169851-4">
+          <polygon
+             points="-2,-5 10,-3 7,5 -5,6 -10,0 "
+             fill="#7d8b52"
+             stroke="#4a5a2f"
+             stroke-width="1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169847-7" />
+          <line
+             x1="-8"
+             y1="1"
+             x2="8"
+             y2="1"
+             stroke="#4a5a2f"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169849-8" />
+        </g>
+        <g
+           transform="matrix(0.26494917,0.00964356,-0.00964356,0.26494917,-24.169607,-34.485894)"
+           id="Suspended-floc-g169865-8">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169853-3" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169855-6" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169857-8" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169859-1" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169861-0" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169863-1" />
+        </g>
+        <g
+           transform="matrix(-0.30492579,0.19800341,-0.19800341,-0.30492579,-16.541967,-32.193833)"
+           id="Suspended-floc-g169879-4">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169867-2" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169869-6" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169871-5" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169873-6" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169875-8" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169877-9" />
+        </g>
+        <circle
+           cx="-25.442631"
+           cy="34.661682"
+           r="1.8200542"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169881-0" />
+        <circle
+           cx="29.987957"
+           cy="-46.770126"
+           r="2.5478199"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169883-1" />
+        <circle
+           cx="-38.189041"
+           cy="-5.7257218"
+           r="2.524858"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169885-0" />
+        <g
+           transform="matrix(-0.11718181,0.14193288,-0.14193288,-0.11718181,-45.868723,5.2506256)"
+           id="Suspended-floc-g169891-5">
+          <polygon
+             points="19,2 -11,7 -16,-4 14,-6 "
+             fill="#7b5a35"
+             stroke="#4b321a"
+             stroke-width="1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169887-3" />
+          <line
+             x1="-10"
+             y1="1"
+             x2="12"
+             y2="-2"
+             stroke="#4b321a"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169889-9" />
+        </g>
+        <g
+           transform="matrix(0.21849996,0.30609841,-0.30609841,0.21849996,-56.997912,-7.268401)"
+           id="Suspended-floc-g169905-9">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169893-1" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169895-1" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169897-3" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169899-5" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169901-8" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169903-3" />
+        </g>
+        <g
+           transform="matrix(0.27153809,0.19160438,-0.19160438,0.27153809,-7.7622859,57.972714)"
+           id="Suspended-floc-g169919-1">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169907-0" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169909-6" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169911-2" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169913-7" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169915-6" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169917-2" />
+        </g>
+        <g
+           transform="matrix(0.25143097,0.16015431,-0.16015431,0.25143097,20.853094,43.503034)"
+           id="Suspended-floc-g169925-2">
+          <path
+             d="M -19,0 C -8,-5 -1,6 10,1 21,-4 21,-2 32,2"
+             fill="none"
+             stroke="#6b4a25"
+             stroke-width="4"
+             stroke-linecap="round"
+             id="Suspended-floc-path169921-2" />
+          <path
+             d="m -2,4 c 4,6 10,9 16,14"
+             fill="none"
+             stroke="#6b4a25"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             id="Suspended-floc-path169923-3" />
+        </g>
+        <circle
+           cx="27.966413"
+           cy="46.443947"
+           r="1.9791943"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle169927-9" />
+        <g
+           transform="matrix(0.10504193,0.20792937,-0.20792937,0.10504193,-30.960789,-11.054075)"
+           id="Suspended-floc-g169941-4">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169929-8" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169931-7" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169933-4" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169935-3" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169937-8" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169939-3" />
+        </g>
+        <g
+           transform="matrix(0.15089716,0.36112009,-0.36112009,0.15089716,13.456861,44.285452)"
+           id="Suspended-floc-g169969-6">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169943-7" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169945-7" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169947-3" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169949-3" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169951-7" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169953-1" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169955-1" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169957-8" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169959-2" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169961-9" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169963-4" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169965-7" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169967-2" />
+        </g>
+        <g
+           transform="matrix(-0.22005652,0.32632137,-0.32632137,-0.22005652,33.491873,-44.056191)"
+           id="Suspended-floc-g169983-3">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169971-5" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169973-1" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169975-7" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169977-0" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169979-4" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle169981-2" />
+        </g>
+        <g
+           transform="matrix(0.23460692,0.31304293,-0.31304293,0.23460692,-24.649015,-9.3517106)"
+           id="Suspended-floc-g169999-7">
+          <polygon
+             points="-18,-12 8,-22 27,-6 18,17 -12,21 -27,3 "
+             fill="#d6d0bf"
+             stroke="#55524c"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169985-2" />
+          <polygon
+             points="1,3 -18,-12 8,-22 27,-6 "
+             fill="#efe9d9"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169987-5" />
+          <polygon
+             points="27,-6 18,17 1,3 "
+             fill="#b9b19e"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon169989-8" />
+          <line
+             x1="-12"
+             y1="5"
+             x2="16"
+             y2="-3"
+             stroke="#8f8879"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line169991-9" />
+          <circle
+             cx="-10"
+             cy="4"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169993-0" />
+          <circle
+             cx="6"
+             cy="-8"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169995-6" />
+          <circle
+             cx="15"
+             cy="5"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle169997-8" />
+        </g>
+        <g
+           transform="matrix(0.2953993,0.12690595,-0.12690595,0.2953993,-7.7381752,26.456233)"
+           id="Suspended-floc-g170015-4">
+          <polygon
+             points="-18,-12 8,-22 27,-6 18,17 -12,21 -27,3 "
+             fill="#d6d0bf"
+             stroke="#55524c"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170001-4" />
+          <polygon
+             points="1,3 -18,-12 8,-22 27,-6 "
+             fill="#efe9d9"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170003-8" />
+          <polygon
+             points="27,-6 18,17 1,3 "
+             fill="#b9b19e"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170005-7" />
+          <line
+             x1="-12"
+             y1="5"
+             x2="16"
+             y2="-3"
+             stroke="#8f8879"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170007-1" />
+          <circle
+             cx="-10"
+             cy="4"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170009-7" />
+          <circle
+             cx="6"
+             cy="-8"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170011-6" />
+          <circle
+             cx="15"
+             cy="5"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170013-4" />
+        </g>
+        <g
+           transform="matrix(0.26951103,0.14462915,-0.14462915,0.26951103,-34.215629,-9.7703386)"
+           id="Suspended-floc-g170031-7">
+          <polygon
+             points="-18,-12 8,-22 27,-6 18,17 -12,21 -27,3 "
+             fill="#d6d0bf"
+             stroke="#55524c"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170017-4" />
+          <polygon
+             points="1,3 -18,-12 8,-22 27,-6 "
+             fill="#efe9d9"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170019-8" />
+          <polygon
+             points="27,-6 18,17 1,3 "
+             fill="#b9b19e"
+             stroke="#55524c"
+             stroke-width="0.8"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170021-9" />
+          <line
+             x1="-12"
+             y1="5"
+             x2="16"
+             y2="-3"
+             stroke="#8f8879"
+             stroke-width="0.8"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170023-3" />
+          <circle
+             cx="-10"
+             cy="4"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170025-5" />
+          <circle
+             cx="6"
+             cy="-8"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170027-7" />
+          <circle
+             cx="15"
+             cy="5"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170029-7" />
+        </g>
+        <circle
+           cx="4.5899124"
+           cy="12.521657"
+           r="2.1939902"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle170033-1" />
+        <g
+           transform="matrix(-0.2690436,0.07226265,-0.07226265,-0.2690436,-20.176556,17.155312)"
+           id="Suspended-floc-g170047-7">
+          <polygon
+             points="-16,-10 0,-21 20,-9 14,13 -11,18 -24,2 "
+             fill="#eeeae1"
+             stroke="#56534e"
+             stroke-width="1.2"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170035-8" />
+          <line
+             x1="0"
+             y1="-21"
+             x2="1"
+             y2="11"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170037-2" />
+          <line
+             x1="-24"
+             y1="2"
+             x2="14"
+             y2="13"
+             stroke="#9b958a"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170039-1" />
+          <line
+             x1="-16"
+             y1="-10"
+             x2="1"
+             y2="11"
+             stroke="#b4aea3"
+             stroke-width="0.7"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170041-2" />
+          <circle
+             cx="-8"
+             cy="0"
+             r="1.5"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle170043-7" />
+          <circle
+             cx="9"
+             cy="3"
+             r="1.4"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="0.8"
+             id="Suspended-floc-circle170045-7" />
+        </g>
+        <circle
+           cx="28.690907"
+           cy="-29.50948"
+           r="1.9920923"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle170049-3" />
+        <circle
+           cx="-46.742981"
+           cy="4.6776915"
+           r="1.5908328"
+           fill="#7b3f1d"
+           stroke="#43200e"
+           stroke-width="0.5"
+           opacity="1"
+           id="Suspended-floc-circle170051-8" />
+        <g
+           transform="matrix(0.13093753,0.18117911,-0.18117911,0.13093753,-40.41244,-28.430673)"
+           id="Suspended-floc-g170079-9">
+          <polygon
+             points="38,12 -18,20 -32,0 20,-5 "
+             fill="#aca99d"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170053-8" />
+          <line
+             x1="-21"
+             y1="7"
+             x2="23"
+             y2="2"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170055-5" />
+          <line
+             x1="-8"
+             y1="14"
+             x2="30"
+             y2="9"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170057-9" />
+          <polygon
+             points="38,7 -18,15 -32,-5 20,-10 "
+             fill="#c7c4b8"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170059-1" />
+          <line
+             x1="-21"
+             y1="2"
+             x2="23"
+             y2="-3"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170061-4" />
+          <line
+             x1="-8"
+             y1="9"
+             x2="30"
+             y2="4"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170063-6" />
+          <polygon
+             points="38,2 -18,10 -32,-10 20,-15 "
+             fill="#e2ded2"
+             stroke="#54514b"
+             stroke-width="1.1"
+             stroke-linejoin="round"
+             id="Suspended-floc-polygon170065-0" />
+          <line
+             x1="-21"
+             y1="-3"
+             x2="23"
+             y2="-8"
+             stroke="#8a867b"
+             stroke-width="0.9"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170067-2" />
+          <line
+             x1="-8"
+             y1="4"
+             x2="30"
+             y2="-1"
+             stroke="#9a968d"
+             stroke-width="0.65"
+             opacity="1"
+             stroke-linecap="round"
+             id="Suspended-floc-line170069-0" />
+          <circle
+             cx="-18"
+             cy="-2"
+             r="2.3"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170071-6" />
+          <circle
+             cx="5"
+             cy="-7"
+             r="1.8"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170073-3" />
+          <circle
+             cx="22"
+             cy="0"
+             r="2"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170075-1" />
+          <circle
+             cx="-8"
+             cy="8"
+             r="1.7"
+             fill="#7b3f1d"
+             stroke="#43200e"
+             stroke-width="0.5"
+             opacity="1"
+             id="Suspended-floc-circle170077-3" />
+        </g>
+        <path
+           d="M 55.9,-21.454242 C -9.5,1.8457576 9.2,-6.4542424 -3.3,28.745758"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170081-8" />
+        <path
+           d="M 38.3,8.4457576 C 1.2,-6.4542424 -0.5,-10.654242 -17.1,37.845758"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170083-9" />
+        <path
+           d="m -51.6,1.8457576 c 51.4,6.6 52,4.1 85.9,-12.6999996"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170085-7" />
+        <path
+           d="M 18.7,-18.754242 C -4.4,2.8457576 2.3,3.2457576 -19.1,21.345758"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170087-0" />
+        <path
+           d="M 49.5,7.0457576 C -7.4,-11.254242 1.1,2.3457576 -35.1,41.045758"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170089-7" />
+        <path
+           d="M 25,18.745758 C 6.2,0.54575762 3.8,7.7457576 -40.1,-9.5542426"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170091-8" />
+        <path
+           d="M -33.3,-46.554242 C 3.6,3.0457576 8,-2.0542424 31.1,27.745758"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170093-4" />
+        <path
+           d="m 1.3,-26.454242 c 0.3,28.0999996 -1.9,21.2999996 46,50.8"
+           fill="none"
+           stroke="#5e7d2e"
+           stroke-width="2.5"
+           opacity="0.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           id="Suspended-floc-path170095-1" />
+      </g>
+    </g>
+    <g
+       id="mud-labels">
+      <text
+         x="13"
+         y="25"
+         font-family="Arial, sans-serif"
+         font-size="17px"
+         fill="#1f1e1d"
+         id="text651"><tspan
+           font-weight="700"
+           id="tspan647">Transport:</tspan><tspan
+           dx="5"
+           id="tspan649">mud and organic carbon</tspan></text>
+      <text
+         x="218"
+         y="132"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="13.5px"
+         fill="#4d4c48"
+         font-weight="400"
+         id="text653">Flocculation</text>
+      <text
+         x="102"
+         y="64"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text655">Suspended particles</text>
+      <text
+         x="307"
+         y="64"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text657">Mud floc</text>
+      <path
+         d="m 189,143 h 44"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1.8"
+         marker-end="url(#arrow0)"
+         id="path659" />
+      <text
+         x="61"
+         y="233"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14.8px"
+         fill="#1f1e1d"
+         font-weight="400"
+         id="text661">Mineral grains</text>
+      <path
+         d="m 59,217 5,-66"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path663" />
+      <circle
+         cx="64"
+         cy="151"
+         r="2.4000001"
+         fill="#4d4c48"
+         id="circle665" />
+      <text
+         x="186"
+         y="233"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14.8px"
+         fill="#894628"
+         font-weight="400"
+         id="text667">Organic matter</text>
+      <path
+         d="M 186,216 152,181"
+         fill="none"
+         stroke="#894628"
+         stroke-width="1"
+         id="path669" />
+      <text
+         x="324"
+         y="233"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14.8px"
+         fill="#486325"
+         font-weight="400"
+         id="text671">Organic polymers</text>
+      <path
+         d="m 336,217 7,-28 -18,-26"
+         fill="none"
+         stroke="#486325"
+         stroke-width="1"
+         id="path673" />
+    </g>
+  </g>
+  <g
+     id="plain"
+     transform="translate(0,260)">
+    <rect
+       width="800"
+       height="325"
+       fill="#ffffff"
+       id="rect677"
+       x="0"
+       y="0" />
+    <g
+       transform="translate(0,-242)"
+       id="g777">
+      <g
+         id="deposits">
+        <g
+           transform="translate(0,226)"
+           id="g314">
+          <g
+             id="g270">
+            <g
+               transform="matrix(4.556213,0,0,4.556213,-39.674556,-5.3609467)"
+               id="g1503">
+              <rect
+                 x="12"
+                 y="42"
+                 width="169"
+                 height="24"
+                 rx="0"
+                 stroke="none"
+                 stroke-width="0.8"
+                 fill="#faf8f1"
+                 id="rect1455" />
+              <path
+                 d="m 12,51 c 3.75,0 1.5,-8 7.5,-9"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1457" />
+              <path
+                 d="m 12,60 c 7.5,0 9,-17 15,-18"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1459" />
+              <path
+                 d="m 14.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1461" />
+              <path
+                 d="M 22,66 C 32,66 36,43 42,42"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1463" />
+              <path
+                 d="m 29.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1465" />
+              <path
+                 d="M 37,66 C 47,66 51,43 57,42"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1467" />
+              <path
+                 d="m 44.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1469" />
+              <path
+                 d="M 52,66 C 62,66 66,43 72,42"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1471" />
+              <path
+                 d="m 59.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1473" />
+              <path
+                 d="M 67,66 C 77,66 81,43 87,42"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1475" />
+              <path
+                 d="m 74.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1477" />
+              <path
+                 d="M 82,66 C 92,66 96,43 102,42"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1479" />
+              <path
+                 d="m 89.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1481" />
+              <path
+                 d="m 97,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1483" />
+              <path
+                 d="m 104.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1485" />
+              <path
+                 d="m 112,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1487" />
+              <path
+                 d="m 119.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1489" />
+              <path
+                 d="m 127,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1491" />
+              <path
+                 d="m 134.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1493" />
+              <path
+                 d="m 142,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1495" />
+              <path
+                 d="m 149.5,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1497" />
+              <path
+                 d="m 157,66 c 10,0 14,-23 20,-24"
+                 fill="none"
+                 stroke="#6c6354"
+                 stroke-width="0.22"
+                 opacity="1"
+                 id="path1499" />
+              <path
+                 d="M 12,42 V 66 H 181 V 42"
+                 fill="none"
+                 stroke="#181818"
+                 stroke-width="0.34"
+                 opacity="1"
+                 id="path1501" />
+            </g>
+          </g>
+          <g
+             id="Layer36">
+            <path
+               d="m 238.25444,186 c 11.66666,-9.9725 23.33336,-18.1646 34.99996,-25.1191 20.9152,-12.4675 41.8304,-21.0158 62.7456,-27.5492 26.3333,-8.2259 52.6667,-13.2406 79,-16.8868 34.6667,-4.8001 69.3333,-7.1934 104,-8.8381 38.6667,-1.8345 77.3333,-2.6563 116,-3.2118 33.3333,-0.4789 66.6667,-0.7259 100,-0.8969 16.6667,-0.0855 33.3333,-0.1494 50,-0.2005 V 186 Z"
+               fill="#e4dfcf"
+               stroke="none"
+               stroke-width="1"
+               opacity="1"
+               id="path1506" />
+            <path
+               d="m 238.25444,186 c 11.66666,-1.1967 23.33336,-2.1798 34.99996,-3.0143 20.9152,-1.4961 41.8304,-2.5219 62.7456,-3.3059 26.3333,-0.9871 52.6667,-1.5889 79,-2.0264 34.6667,-0.576 69.3333,-0.8632 104,-1.0606 38.6667,-0.2201 77.3333,-0.3187 116,-0.3854 33.3333,-0.0575 66.6667,-0.0871 100,-0.1076 16.6667,-0.0103 33.3333,-0.018 50,-0.0241"
+               fill="none"
+               stroke="#817664"
+               stroke-width="0.74"
+               opacity="1"
+               id="path1508" />
+            <path
+               d="m 238.25444,186 c 11.66666,-2.6926 23.33336,-4.9045 34.99996,-6.7822 20.9152,-3.3662 41.8304,-5.6742 62.7456,-7.4383 26.3333,-2.2209 52.6667,-3.5749 79,-4.5594 34.6667,-1.296 69.3333,-1.9422 104,-2.3863 38.6667,-0.4953 77.3333,-0.7172 116,-0.8672 33.3333,-0.1293 66.6667,-0.1959 100,-0.2421 16.6667,-0.0231 33.3333,-0.0403 50,-0.0541"
+               fill="none"
+               stroke="#817664"
+               stroke-width="0.74"
+               opacity="1"
+               id="path1510" />
+            <path
+               d="m 238.25444,186 c 11.66666,-4.3879 23.33336,-7.9924 34.99996,-11.0524 20.9152,-5.4857 41.8304,-9.247 62.7456,-12.1217 26.3333,-3.6194 52.6667,-5.8258 79,-7.4302 34.6667,-2.112 69.3333,-3.165 104,-3.8887 38.6667,-0.8072 77.3333,-1.1688 116,-1.4132 33.3333,-0.2107 66.6667,-0.3194 100,-0.3946 16.6667,-0.0377 33.3333,-0.0658 50,-0.0882"
+               fill="none"
+               stroke="#817664"
+               stroke-width="0.74"
+               opacity="1"
+               id="path1512" />
+            <path
+               d="m 238.25444,186 c 11.66666,-6.3824 23.33336,-11.6254 34.99996,-16.0762 20.9152,-7.9792 41.8304,-13.4502 62.7456,-17.6315 26.3333,-5.2646 52.6667,-8.474 79,-10.8076 34.6667,-3.072 69.3333,-4.6037 104,-5.6563 38.6667,-1.1741 77.3333,-1.7001 116,-2.0556 33.3333,-0.3065 66.6667,-0.4646 100,-0.574 16.6667,-0.0547 33.3333,-0.0956 50,-0.1283"
+               fill="none"
+               stroke="#817664"
+               stroke-width="0.74"
+               opacity="1"
+               id="path1514" />
+            <path
+               d="m 238.25444,186 c 11.66666,-8.3769 23.33336,-15.2583 34.99996,-21.1 20.9152,-10.4727 41.8304,-17.6534 62.7456,-23.1414 26.3333,-6.9097 52.6667,-11.1221 79,-14.1849 34.6667,-4.0321 69.3333,-6.0424 104,-7.424 38.6667,-1.541 77.3333,-2.2313 116,-2.6979 33.3333,-0.4023 66.6667,-0.6098 100,-0.7534 16.6667,-0.0718 33.3333,-0.1255 50,-0.1684"
+               fill="none"
+               stroke="#817664"
+               stroke-width="0.74"
+               opacity="1"
+               id="path1516" />
+            <path
+               d="m 238.25444,186 c 11.66666,-9.9725 23.33336,-18.1646 34.99996,-25.1191 20.9152,-12.4675 41.8304,-21.0158 62.7456,-27.5492 26.3333,-8.2259 52.6667,-13.2406 79,-16.8868 34.6667,-4.8001 69.3333,-7.1934 104,-8.8381 38.6667,-1.8345 77.3333,-2.6563 116,-3.2118 33.3333,-0.4789 66.6667,-0.7259 100,-0.8969 16.6667,-0.0855 33.3333,-0.1494 50,-0.2005"
+               fill="none"
+               stroke="#181818"
+               stroke-width="1.68"
+               opacity="1"
+               id="path1518" />
+            <path
+               d="M 785,103.29763 V 186"
+               fill="none"
+               stroke="#181818"
+               stroke-width="1.4"
+               opacity="1"
+               id="path1520" />
+            <g
+               transform="matrix(4.556213,0,0,4.556213,-39.674556,-5.3609467)"
+               id="g1534">
+              <path
+                 d="M 12,42 V 25 q 6,1 13.4,-0.1 L 25.9,42 Z"
+                 fill="#e4dfcf"
+                 stroke="#181818"
+                 stroke-width="0.32"
+                 opacity="1"
+                 id="path1522" />
+              <path
+                 d="m 12,27.3 q 7,0.8 13.4,0"
+                 fill="none"
+                 stroke="#817664"
+                 stroke-width="0.16"
+                 opacity="1"
+                 id="path1524" />
+              <path
+                 d="m 12,30.3 q 7,0.8 13.4,0"
+                 fill="none"
+                 stroke="#817664"
+                 stroke-width="0.16"
+                 opacity="1"
+                 id="path1526" />
+              <path
+                 d="m 12,33.3 q 7,0.8 13.4,0"
+                 fill="none"
+                 stroke="#817664"
+                 stroke-width="0.16"
+                 opacity="1"
+                 id="path1528" />
+              <path
+                 d="m 12,36.3 q 7,0.8 13.4,0"
+                 fill="none"
+                 stroke="#817664"
+                 stroke-width="0.16"
+                 opacity="1"
+                 id="path1530" />
+              <path
+                 d="m 12,39.3 q 7,0.8 13.4,0"
+                 fill="none"
+                 stroke="#817664"
+                 stroke-width="0.16"
+                 opacity="1"
+                 id="path1532" />
+            </g>
+          </g>
+          <g
+             id="Layer54">
+            <g
+               transform="matrix(4.556213,0,0,4.556213,-39.674556,-5.3609467)"
+               id="g1566">
+              <defs
+                 id="defs1540">
+                <clipPath
+                   id="ChannelOutline">
+                  <path
+                     d="m 25.9,42 c 0.5,4.2 0.4,14.4 6.9,20 Q 35,63 40,62 C 46,60.8 54,47.98466 61,42 Z"
+                     id="path1537" />
+                </clipPath>
+              </defs>
+              <path
+                 d="m 25.9,42 c 0.5,4.2 0.4,14.4 6.9,20 Q 35,63 40,62 C 46,60.8 54,47.98466 61,42 Z"
+                 fill="#ffffff"
+                 stroke="none"
+                 stroke-width="1"
+                 opacity="1"
+                 id="path1542" />
+              <g
+                 clip-path="url(#ChannelOutline)"
+                 id="g1554">
+                <rect
+                   x="22"
+                   y="49.25"
+                   width="41"
+                   height="19"
+                   rx="0"
+                   stroke="none"
+                   stroke-width="0.8"
+                   fill="#49adda"
+                   id="rect1544" />
+                <path
+                   d="M 24,49.25 H 60"
+                   fill="none"
+                   stroke="#181818"
+                   stroke-width="0.35"
+                   opacity="1"
+                   id="path1546" />
+                <path
+                   d="M 29.5,50.5 H 52"
+                   fill="none"
+                   stroke="#d0edf9"
+                   stroke-width="0.16"
+                   opacity="1"
+                   id="path1548" />
+                <path
+                   d="M 29.5,51.48 H 50.75"
+                   fill="none"
+                   stroke="#d0edf9"
+                   stroke-width="0.16"
+                   opacity="1"
+                   id="path1550" />
+                <path
+                   d="m 29.5,52.46 h 20"
+                   fill="none"
+                   stroke="#d0edf9"
+                   stroke-width="0.16"
+                   opacity="1"
+                   id="path1552" />
+              </g>
+              <path
+                 d="m 25.9,42 c 0.5,4.2 0.4,14.4 6.9,20 Q 35,63 40,62 C 46,60.8 54,47.98466 61,42"
+                 fill="none"
+                 stroke="#181818"
+                 stroke-width="0.43"
+                 opacity="1"
+                 id="path1556" />
+              <path
+                 d="m 27.15,53 2,0.6 -0.5,1.4 -2,-0.6 z"
+                 fill="#d7ccb3"
+                 stroke="#181818"
+                 stroke-width="0.2"
+                 opacity="1"
+                 id="path1558" />
+              <path
+                 d="m 27.8,54.95 2,0.6 -0.5,1.4 -2,-0.6 z"
+                 fill="#d7ccb3"
+                 stroke="#181818"
+                 stroke-width="0.2"
+                 opacity="1"
+                 id="path1560" />
+              <path
+                 d="m 28.45,56.9 2,0.6 -0.5,1.4 -2,-0.6 z"
+                 fill="#d7ccb3"
+                 stroke="#181818"
+                 stroke-width="0.2"
+                 opacity="1"
+                 id="path1562" />
+              <path
+                 d="M 12,42 H 181"
+                 fill="none"
+                 stroke="#181818"
+                 stroke-width="0.32"
+                 opacity="1"
+                 stroke-dasharray="1.6, 1.1"
+                 id="path1564" />
+            </g>
+          </g>
+          <g
+             id="Layer72">
+            <g
+               transform="matrix(4.556213,0,0,4.556213,-39.674556,-5.3609467)"
+               id="g1583">
+              <path
+                 d="m 42.35,48.4 v 4.8 l -1.18,1.18 2.36,1.35 -1.18,1.18 v 4.99"
+                 fill="none"
+                 stroke="#ffffff"
+                 stroke-width="1.14"
+                 opacity="1"
+                 id="path1569" />
+              <path
+                 d="m 41.78,48.4 v 4.8 l -1.18,1.18 2.36,1.35 -1.18,1.18 v 4.99"
+                 fill="none"
+                 stroke="#203843"
+                 stroke-width="0.21"
+                 opacity="1"
+                 id="path1571" />
+              <path
+                 d="m 42.92,48.4 v 4.8 l -1.18,1.18 2.36,1.35 -1.18,1.18 v 4.99"
+                 fill="none"
+                 stroke="#203843"
+                 stroke-width="0.21"
+                 opacity="1"
+                 id="path1573" />
+              <path
+                 d="M 26.26,51.44 28.74,50.7"
+                 fill="none"
+                 stroke="#ffffff"
+                 stroke-width="0.68"
+                 opacity="1"
+                 id="path1575" />
+              <path
+                 d="M 26.26,51.44 28.74,50.7"
+                 fill="none"
+                 stroke="#203843"
+                 stroke-width="0.23"
+                 opacity="1"
+                 id="path1577" />
+              <path
+                 d="m 26.26,52.32 2.48,-0.74"
+                 fill="none"
+                 stroke="#ffffff"
+                 stroke-width="0.68"
+                 opacity="1"
+                 id="path1579" />
+              <path
+                 d="m 26.26,52.32 2.48,-0.74"
+                 fill="none"
+                 stroke="#203843"
+                 stroke-width="0.23"
+                 opacity="1"
+                 id="path1581" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g
+         id="buried-mud">
+        <path
+           d="m 403,373 q 88,-14 247,-15 v 7 q -155,0 -247,8 z M 16,368 q 22,4 59,0 v 5 q -35,4 -59,0 z"
+           fill="#b85f36"
+           stroke="#894628"
+           stroke-width="0.75"
+           id="path749" />
+      </g>
+      <g
+         id="frozen">
+        <path
+           d="m 16,378 q 23,-10 56,5 v 50 q -7,44 26,87 H 16 Z"
+           fill="#add1df"
+           stroke="none"
+           stroke-width="1"
+           opacity="0.72"
+           id="path752" />
+        <path
+           d="m 456,506 q -6,-34 13,-58 17,-26 43,-17 17,3 36,27 17,17 36,-2 23,-31 30,-48 20,-38 50,-19 11,8 32,-2 28,-17 42,-5 22,10 46,-1 V 520 H 472 Z"
+           fill="#add1df"
+           stroke="none"
+           stroke-width="1"
+           opacity="0.72"
+           id="path265" />
+        <path
+           d="m 16,378 q 23,-10 56,5 m 384,123 q -6,-34 13,-58 17,-26 43,-17 17,3 36,27 17,17 36,-2 23,-31 30,-48 20,-38 50,-19 11,8 32,-2 28,-17 42,-5 22,10 46,-1"
+           fill="none"
+           stroke="#477a8f"
+           stroke-width="1.3"
+           opacity="1"
+           stroke-dasharray="4, 3"
+           id="path755" />
+      </g>
+      <g
+         id="transport"
+         transform="translate(0,-10)">
+        <path
+           d="m 70,381 q -7,57 37,90"
+           fill="none"
+           stroke="#894628"
+           stroke-width="2"
+           opacity="1"
+           marker-end="url(#arrow2)"
+           id="path321" />
+        <circle
+           cx="112"
+           cy="483"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle323" />
+        <circle
+           cx="136"
+           cy="472"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle325" />
+        <circle
+           cx="103"
+           cy="466"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle327" />
+        <circle
+           cx="126"
+           cy="487"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle329" />
+        <circle
+           cx="123"
+           cy="478"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle331" />
+        <circle
+           cx="135"
+           cy="493"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle333" />
+        <circle
+           cx="113"
+           cy="492"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle335" />
+        <circle
+           cx="154"
+           cy="473"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle337" />
+        <circle
+           cx="165"
+           cy="466"
+           r="2.0999999"
+           fill="#755238"
+           stroke="#ffffff"
+           stroke-width="0.45"
+           id="circle339" />
+        <path
+           d="M 132,450 C 139,349 244,319 387,362"
+           fill="none"
+           stroke="#375876"
+           stroke-width="2.15"
+           opacity="1"
+           stroke-dasharray="4, 3"
+           marker-end="url(#arrow1)"
+           id="path345" />
+        <path
+           d="m 365,362 v 18"
+           fill="none"
+           stroke="#375876"
+           stroke-width="1.4"
+           opacity="1"
+           marker-end="url(#arrow1)"
+           id="path347" />
+        <path
+           d="m 387,368 v 18"
+           fill="none"
+           stroke="#375876"
+           stroke-width="1.4"
+           opacity="1"
+           marker-end="url(#arrow1)"
+           id="path349" />
+        <path
+           d="m 414,373 v 18"
+           fill="none"
+           stroke="#375876"
+           stroke-width="1.4"
+           opacity="1"
+           marker-end="url(#arrow1)"
+           id="path351" />
+        <path
+           d="m 673,346 v 36"
+           fill="none"
+           stroke="#894628"
+           stroke-width="1.6"
+           marker-end="url(#arrow2)"
+           stroke-dasharray="4, 3"
+           id="path772" />
+        <path
+           d="m 704,350 v 41"
+           fill="none"
+           stroke="#894628"
+           stroke-width="1.6"
+           marker-end="url(#arrow2)"
+           stroke-dasharray="4, 3"
+           id="path774" />
+      </g>
+    </g>
+    <g
+       id="plain-labels">
+      <text
+         x="13"
+         y="25"
+         font-family="Arial, sans-serif"
+         font-size="17px"
+         fill="#1f1e1d"
+         id="text783"><tspan
+           font-weight="700"
+           id="tspan779">Fate:</tspan><tspan
+           dx="5"
+           id="tspan781">carbon storage, reworking and persistence</tspan></text>
+      <rect
+         x="620"
+         y="13"
+         width="20"
+         height="13"
+         fill="#add1df"
+         stroke="#477a8f"
+         id="rect785" />
+      <text
+         x="649"
+         y="25"
+         text-anchor="start"
+         font-family="Arial, sans-serif"
+         font-size="14.5px"
+         fill="#375876"
+         font-weight="400"
+         id="text787">Possible permafrost</text>
+      <text
+         x="68"
+         y="61"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text789">Bank erosion</text>
+      <path
+         d="M 55,69 V 92"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path791" />
+      <circle
+         cx="55"
+         cy="92"
+         r="2.4000001"
+         fill="#4d4c48"
+         id="circle793" />
+      <text
+         x="239"
+         y="61"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#375876"
+         font-weight="700"
+         id="text795">Flooding</text>
+      <text
+         x="506"
+         y="61"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#894628"
+         font-weight="700"
+         id="text797">Organic carbon in overbank mud</text>
+      <path
+         d="m 506,69 v 54"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path799" />
+      <circle
+         cx="506"
+         cy="123"
+         r="2.4000001"
+         fill="#4d4c48"
+         id="circle801" />
+      <text
+         x="690"
+         y="61"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#894628"
+         font-weight="700"
+         id="text803">Burial</text>
+      <text
+         x="177"
+         y="158"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="14px"
+         fill="#4d4c48"
+         font-weight="400"
+         id="text805">Bankfull</text>
+      <text
+         x="111"
+         y="307"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text807">Suspended mud</text>
+      <path
+         d="m 114,289 5,-47"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path809" />
+      <circle
+         cx="119"
+         cy="242"
+         r="2.4000001"
+         fill="#4d4c48"
+         id="circle811" />
+      <path
+         d="M 312,302 H 250"
+         fill="none"
+         stroke="#1f1e1d"
+         stroke-width="1.85"
+         marker-end="url(#arrow3)"
+         id="path813" />
+      <text
+         x="395"
+         y="307"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text815">River migration</text>
+      <text
+         x="631"
+         y="307"
+         text-anchor="middle"
+         font-family="Arial, sans-serif"
+         font-size="15.5px"
+         fill="#1f1e1d"
+         font-weight="700"
+         id="text817">Lateral accretion</text>
+      <path
+         d="M 627,290 606,223"
+         fill="none"
+         stroke="#4d4c48"
+         stroke-width="1"
+         id="path819" />
+      <circle
+         cx="606"
+         cy="223"
+         r="2.4000001"
+         fill="#4d4c48"
+         id="circle821" />
+    </g>
+  </g>
+  <g
+     id="rules">
+    <path
+       d="M12 254H788M400 8V242"
+       fill="none"
+       stroke="#cbc8bd"
+       stroke-width="0.85"
+       id="path825" />
   </g>
 </svg>

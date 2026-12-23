@@ -28,14 +28,20 @@ test('the About contact heading centers carbon in changing landscapes', () => {
 
 test('the About research framework presents a schematic and concise links to related papers', () => {
   const framework = about.split('id="carbon-framework"')[1].split('</section>')[0];
-  const phases = [...framework.matchAll(/class="carbon-step">\d+ \/ ([^<]+)/g)].map(match => match[1]);
-  assert.deepEqual(phases, ['Source', 'Transport', 'Fate']);
-  assert.match(framework, /<h3>Alteration and transformation<\/h3>/);
+  const pathway = framework.split('class="carbon-pathway"')[1].split('</ol>')[0];
+  const topics = html => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match => match[1]);
+  assert.equal(topics(pathway).length, 3);
+  assert.deepEqual(topics(pathway), topics(home.split('id="research"')[1].split('</section>')[0]));
   assert.doesNotMatch(framework, /<p>|<figcaption>|carbon-tracers|What we measure/);
   assert.match(framework, /<img src="assets\/carbon-river-profile\.svg(?:\?[^"]+)?"[^>]+alt="[^"]+dam[^"]+"/);
-  const profile = fs.readFileSync(new URL('../assets/carbon-river-profile.svg', import.meta.url), 'utf8');
-  for (const label of ['Thaw &amp; erosion', 'Dam construction', 'Transformation', 'Reworking', 'Burial', 'Export', 'CO&#8322;']) {
-    assert.ok(profile.includes(label), label);
+  assert.match(framework, /<source [^>]+srcset="assets\/carbon-river-profile-mobile\.svg/);
+  for (const layout of ['carbon-river-profile.svg', 'carbon-river-profile-mobile.svg']) {
+    const profile = fs.readFileSync(new URL('../assets/' + layout, import.meta.url), 'utf8');
+    const pillars = [...profile.matchAll(/>(Source|Transport|Fate):</g)].map(match => match[1]);
+    assert.deepEqual(pillars, ['Source', 'Transport', 'Fate']);
+    for (const label of ['Permafrost thaw', 'Dam construction', 'Flocculation', 'Mud floc', 'Organic matter', 'Bank erosion', 'Burial', 'River migration']) {
+      assert.ok(profile.includes(label), layout + ': ' + label);
+    }
   }
   const references = [...framework.matchAll(/href="#([^"]+-references)"/g)].map(match => match[1]);
   assert.equal(references.length, 4);
