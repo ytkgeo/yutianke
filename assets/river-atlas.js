@@ -18,9 +18,21 @@ const metrics = {
   perc_tn: ["Nitrogen content", "wt %", [0.05, 0.1, 0.25, 0.5]],
   alsi_ratio: ["Al / Si", "mass ratio", [0.1, 0.2, 0.3, 0.4]]
 };
-const fieldRivers = {Yukon: "", Changjiang: "Yangtze", Huanghe: "Yellow", Zhujiang: "Pearl", Heilongjiang: "Amur"};
+const studiedRivers = {
+  Yukon: "Yukon",
+  Changjiang: "Yangtze River",
+  Huanghe: "Yellow River",
+  Zhujiang: "Pearl River",
+  Heilongjiang: "Amur River"
+};
 const colours = ["#fff1ab", "#ffc445", "#f47932", "#c33746", "#782753", "#86959d"];
 const metric = $(".atlas-metric");
+const basemap = $(".atlas-basemap");
+const climateKey = $(".atlas-climate");
+const marineToggle = $("#atlas-mosaic");
+const marineCredit = $("#marine-credit");
+const marineCount = $(".atlas-marine-count");
+const canvas = $(".atlas-marine");
 const stage = $(".atlas-stage");
 const plane = $(".atlas-plane");
 const terrain = $(".atlas-terrain");
@@ -54,7 +66,7 @@ const button = (text, action, cls) => {
   return el;
 };
 
-let db, basin, rows, geometry, fieldsOnly = false, page = 0;
+let db, basin, rows, geometry, studiedOnly = false, page = 0;
 let zoom = 1, tx = 0, ty = 0, drag;
 let markers = [];
 let regions = new Map();
@@ -73,7 +85,7 @@ function stats(data) {
 function legend() {
   const [label, unit, breaks] = metrics[metric.value];
   const key = $(".atlas-key");
-  const title = element("strong", "", "Median " + label + " (" + unit + ")");
+  const title = element("strong", "", "MOREPOC · Median " + label + " (" + unit + ")");
   const scale = element("div", "atlas-bins");
   const names = [...intervals(breaks), "No value"];
   names.forEach((name, i) => {
@@ -82,10 +94,123 @@ function legend() {
     scale.append(tick);
   });
   const description = basin
-    ? "One dot per reported position. Blue lines show modelled drainage. Select a dot to filter records."
-    : "Dots locate river systems, not samples. Larger dots indicate more records. Select a dot to open the drainage map.";
+    ? "Each river dot marks a reported position. Blue lines show modelled drainage. Select a river dot to filter records."
+    : "River dots locate systems, not samples. Larger dots indicate more records. Select a river dot to open its drainage map.";
   key.replaceChildren(title, scale, element("p", "", description));
 }
+
+function climateLegend() {
+  climateKey.hidden = basemap.value === "relief";
+  if (climateKey.hidden) return;
+  const rain = basemap.value === "precipitation";
+  const title = basemap.selectedOptions[0].text + (rain ? " (mm/year)" : " (°C)");
+  const ticks = rain ? ["0","250","500","1000","1500","2000","3000","4000+"] : ["≤−30","−20","−10","0","10","20","≥30"];
+  const scale = element("div", "atlas-ramp " + basemap.value);
+  for (const tick of ticks) scale.append(element("span", "", tick));
+  climateKey.replaceChildren(element("strong", "", title), element("span", "", "WorldClim 2.1 · Land, 1970–2000"), scale);
+}
+
+// Marine positions are an independent geographic overlay. They never enter
+// the river selection, medians, record counts or CSV.
+let marineData, marineRequest, marineFrame, marinePick;
+let marinePoints = [];
+function indexMarine() {
+  marinePick = null;
+  if (!marineToggle.checked || !marineData) return;
+  // Site rows end in Equal Earth x/y. Catchment views carry local x/y by site index.
+  marinePoints = basin
+    ? marineData.maps[basin.map].map(([i,x,y]) => [i,x/1000,y/720])
+    : marineData.sites.map((r,i) => [i,r[7]/2000,r[8]/db.height]);
+  marineCount.textContent = marinePoints.length
+    ? count(marinePoints.length) + (marinePoints.length === 1 ? " position" : " positions") + " · Select a turquoise point for details."
+    : "No marine positions in this map.";
+  canvas.hidden = false;
+  drawMarine();
+}
+async function toggleMarine() {
+  marineCredit.hidden = !marineToggle.checked;
+  canvas.hidden = true;
+  marinePick = null;
+  showSelection();
+  if (!marineToggle.checked) return;
+  marineCount.textContent = "Loading marine positions…";
+  try {
+    marineRequest ??= read("layers/mosaic.json");
+    marineData = await marineRequest;
+    indexMarine();
+  } catch {
+    marineRequest = null;
+    marineCount.replaceChildren("Marine layer unavailable. ", button("Retry", toggleMarine));
+  }
+}
+function drawMarine() {
+  if (canvas.hidden) return;
+  cancelAnimationFrame(marineFrame);
+  marineFrame = requestAnimationFrame(() => {
+    if (canvas.hidden) return;
+    const w = plane.clientWidth, h = plane.clientHeight;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    const pad = Math.max(0, (stage.clientHeight - h) / 2 + 32);
+    canvas.style.top = -pad + "px";
+    canvas.style.height = h + 2 * pad + "px";
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round((h + 2 * pad) * ratio);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(ratio,0,0,ratio,0,pad * ratio);
+    const radius = basin ? 3 : Math.min(3, Math.max(1.1, w / 650) * Math.sqrt(zoom));
+    // Batch the sites into a single path, keeping their radius in screen pixels.
+    ctx.beginPath();
+    for (const [,x,y] of marinePoints) {
+      const left = ((x-.5)*zoom+.5)*w + tx;
+      const top = ((y-.5)*zoom+.5)*h + ty;
+      if (left < -4 || left > w+4 || top < -pad || top > h+pad) continue;
+      ctx.moveTo(left+radius,top);
+      ctx.arc(left,top,radius,0,2*Math.PI);
+    }
+    ctx.strokeStyle = "#003c49";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = "#63f8eb";
+    ctx.fill();
+    if (marinePick) {
+      const [,x,y] = marinePick;
+      ctx.beginPath();
+      ctx.arc(((x-.5)*zoom+.5)*w+tx, ((y-.5)*zoom+.5)*h+ty, 7, 0, 2*Math.PI);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  });
+}
+
+let press;
+stage.addEventListener("pointerdown", event => {
+  press = [event.clientX,event.clientY];
+});
+stage.addEventListener("click", event => {
+  if (canvas.hidden || event.target.closest("button, dialog") || !press) return;
+  if (Math.hypot(event.clientX-press[0],event.clientY-press[1]) > 5) return;
+  const rect = plane.getBoundingClientRect();
+  const w = plane.clientWidth, h = plane.clientHeight;
+  const x = event.clientX - rect.left - w/2 - tx;
+  const y = event.clientY - rect.top - h/2 - ty;
+  marinePick = null;
+  let nearest = 10;
+  for (const point of marinePoints) {
+    const d = Math.hypot(x-(point[1]-.5)*zoom*w, y-(point[2]-.5)*zoom*h);
+    if (d < nearest) {
+      nearest = d;
+      marinePick = point;
+    }
+  }
+  drawMarine();
+  if (!marinePick) return showSelection();
+  const [lat,lon,cores,samples,n,low,high] = marineData.sites[marinePick[0]];
+  const toc = n ? (low === high ? low : low + "–" + high) + " wt % (n=" + count(n) + ")" : "not reported";
+  hint.textContent = "MOSAIC · " + lat + "°, " + lon + "° · " + cores + (cores===1 ? " core" : " cores") +
+    " · " + count(samples) + (samples===1 ? " sample" : " samples") + " · Bulk sediment TOC: " + toc;
+  hint.hidden = false;
+});
 
 // The image and vector layers use the same projection and extent. Keep pins at
 // screen size when zooming so close positions can be separated.
@@ -130,28 +255,35 @@ function showRegions() {
   }
 }
 
+let mapRequest = 0;
 async function loadMap() {
+  const request = ++mapRequest;
   const target = basin;
+  const layer = basemap.value;
+  const key = target?.map || "earth";
+  const climate = layer !== "relief";
+  stage.classList.toggle("is-climate", climate);
+  climateLegend();
   geometry = null;
   terrain.replaceChildren();
   stage.classList.toggle("is-local", !!target);
   plane.style.aspectRatio = target ? "1000/720" : "2000/" + db.height;
   $(".atlas-compass").hidden = !target;
   mapStatus.hidden = false;
-  mapStatus.textContent = "Loading relief…";
+  mapStatus.textContent = "Loading map…";
   const image = new Image();
-  image.alt = target ? "Shaded relief and modelled drainage: " + (target.context || target.name) : "World relief, Equal Earth projection";
-  image.src = asset((target?.map || "earth") + ".webp");
+  image.alt = basemap.selectedOptions[0].text + (target ? " and modelled drainage: " + (target.context || target.label) : ", Equal Earth projection");
+  image.src = asset((climate ? "layers/" + key + "-" + layer : key) + ".webp");
   try {
     const [geo] = await Promise.all([target ? read(target.map + ".json") : null, image.decode()]);
-    if (basin !== target) return;
+    if (request !== mapRequest) return;
     geometry = geo;
     terrain.replaceChildren(image);
     drawBase(geo);
     mapStatus.hidden = true;
     positionMap();
   } catch {
-    if (basin !== target) return;
+    if (request !== mapRequest) return;
     mapStatus.replaceChildren("Map unavailable. ", button("Retry", loadMap));
   }
 }
@@ -163,6 +295,7 @@ function positionMap() {
   tx = clamp(tx, Math.max(0, (w * zoom - stage.clientWidth) / 2));
   ty = clamp(ty, Math.max(0, (h * zoom - stage.clientHeight) / 2));
   terrain.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + zoom + ")";
+  drawMarine();
   stage.classList.toggle("is-zoomed", zoom > 1);
   zoomButtons[0].disabled = zoom >= 16;
   zoomButtons[1].disabled = zoom <= 1;
@@ -298,21 +431,23 @@ function plot() {
 function world() {
   const q = normalized(find.value);
   const list = $(".atlas-list");
-  results = db.basins.filter(b => (!fieldsOnly || b.name in fieldRivers) && b.search.includes(q));
+  results = db.basins.filter(b => (!studiedOnly || b.name in studiedRivers) && b.search.includes(q));
+  $(".atlas-study-note").hidden = !studiedOnly;
+  list.classList.toggle("is-short", results.length <= 5);
   showRegions();
   rows = results.flatMap(b => b.rows);
-  $(".atlas-matches").textContent = results.length + " systems · " + records(rows.length);
+  $(".atlas-matches").textContent = results.length + (results.length === 1 ? " system · " : " systems · ") + records(rows.length);
   list.replaceChildren();
   markers = [];
   for (const b of results) {
     const open = () => selectBasin(b);
-    const name = fieldRivers[b.name] ? b.name + " (" + fieldRivers[b.name] + ")" : b.name;
     const [x,y] = b.center;
     const label = results.length <= 8 || ["Amazon","Yukon","Congo","Mississippi","Lena","Changjiang","Zambezi","Paraná","Mekong","Ganges"].includes(b.name);
-    const dot = mark(x/2000, y/db.height, b.rows, name, label ? b.name : "", open);
+    const dot = mark(x/2000, y/db.height, b.rows, b.label, label ? b.shortName : "", open);
     const item = button(null, open);
+    item.dataset.basin = b.name;
     item.style.setProperty("--colour", dot.style.getPropertyValue("--colour"));
-    item.append(element("span","",name), element("small","",count(b.rows.length)));
+    item.append(element("span","",b.label), element("small","",count(b.rows.length)));
     const highlight = on => {
       dot.classList.toggle("selected",on);
       regions.get(b.map)?.classList.toggle("highlight", on || results.length <= 5);
@@ -344,7 +479,8 @@ function selectBasin(next) {
   $(".atlas-detail").hidden = !basin;
   $(".atlas-back").hidden = !basin;
   const heading = $(".atlas-bar h3");
-  heading.textContent = basin?.name || "World";
+  heading.textContent = basin?.label || "World";
+  indexMarine();
   loadMap();
   reset();
   if (basin) {
@@ -363,7 +499,7 @@ function selectBasin(next) {
   } else {
     world();
     if (previous) {
-      const row = [...$(".atlas-list").children].find(el => el.firstChild.textContent.startsWith(previous.name));
+      const row = [...$(".atlas-list").children].find(el => el.dataset.basin === previous.name);
       if (row) $(".atlas-list").scrollTop = row.offsetTop - $(".atlas-list").offsetTop;
     }
   }
@@ -507,19 +643,25 @@ function start(data) {
       for (let i = 1; i < db.fields.length; i++) record[db.fields[i]] = row[i-1];
       return record;
     });
-    b.search = normalized([b.name, fieldRivers[b.name], ...unique(b.rows.flatMap(r => [r.riv_id, r.country, r.cont]))].join(" "));
+    b.shortName = studiedRivers[b.name] || b.name;
+    b.label = b.shortName === b.name ? b.name : b.shortName + " (" + b.name + ")";
+    b.search = normalized([b.label, ...unique(b.rows.flatMap(r => [r.riv_id, r.country, r.cont]))].join(" "));
   }
   db.basins.sort((a,b) => b.rows.length - a.rows.length || a.name.localeCompare(b.name));
   for (const [id,[name,unit]] of Object.entries(metrics)) metric.add(new Option(name + " (" + unit + ")", id));
   $(".atlas-status").hidden = true;
   $(".atlas-app").hidden = false;
   $(".atlas-back").onclick = () => selectBasin(null);
+  basemap.value = "relief";
+  basemap.onchange = loadMap;
+  marineToggle.checked = false;
+  marineToggle.onchange = toggleMarine;
   metric.onchange = () => basin ? detail() : world();
   river.onchange = () => {reset(); updatePositions();};
   locationMenu.onchange = () => {reset(); detail();};
   find.oninput = () => {reset(); world();};
   Array.from(switches).forEach((el,i) => el.onclick = () => {
-    fieldsOnly = i === 1;
+    studiedOnly = i === 1;
     for (const item of switches) item.setAttribute("aria-pressed", item === el);
     find.value = "";
     reset();

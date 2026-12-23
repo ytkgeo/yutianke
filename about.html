@@ -10,12 +10,12 @@
   <link rel="apple-touch-icon" href="assets/favicon-k-180.png?v=k-scroll-20261006" sizes="180x180">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/site-enhancements.css?v=river-atlas">
-  <link rel="stylesheet" href="assets/river-atlas.css">
+  <link rel="stylesheet" href="assets/river-atlas.css?v=climate-mosaic">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="assets/script.js?v=river-atlas" defer></script>
   <script src="assets/analytics-privacy.js" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ef0f36de-5029-474d-8e68-99545c7f9ebd" data-domains="ytkgeo.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="sanitizeSiteAnalytics"></script>
-  <script type="module" src="assets/river-atlas.js"></script>
+  <script type="module" src="assets/river-atlas.js?v=climate-mosaic"></script>
   <title>About | Yutian Ke</title>
 </head>
 <body class="academic-site about-page">
@@ -89,13 +89,29 @@
           <div class="atlas-bar">
             <button type="button" class="atlas-back" hidden>← World</button>
             <h3 tabindex="-1">World</h3>
-            <label>Map by <select class="atlas-metric"></select></label>
+            <div class="atlas-controls">
+              <label>Basemap
+                <select class="atlas-basemap" autocomplete="off">
+                  <option value="relief" selected>Shaded relief</option>
+                  <option value="precipitation">Mean annual precipitation</option>
+                  <option value="temperature">Mean annual temperature</option>
+                </select>
+              </label>
+              <label>Map by <select class="atlas-metric"></select></label>
+              <label class="atlas-overlay"><input type="checkbox" id="atlas-mosaic" autocomplete="off" aria-controls="marine-credit"> Show MOSAIC 2.0</label>
+            </div>
           </div>
           <div class="atlas-layout">
             <div class="atlas-chart">
+              <div id="marine-credit" hidden>
+                <span class="atlas-marine-name">Marine sediment</span>
+                <span>MOSAIC 2.0 · <a href="https://essd.copernicus.org/articles/15/4105/2023/" target="_blank" rel="noopener">Sarah Paradis et al. (2023), ESSD</a></span>
+                <span class="atlas-marine-count" role="status"></span>
+              </div>
               <div class="atlas-stage" role="group" aria-label="Map. Use the river list or position menu for overlapping points.">
                 <div class="atlas-plane">
                   <div class="atlas-terrain"></div>
+                  <canvas class="atlas-marine" aria-hidden="true" hidden></canvas>
                   <div class="atlas-pins"></div>
                 </div>
                 <div class="atlas-compass" hidden aria-hidden="true">N</div>
@@ -113,6 +129,7 @@
                   <div></div>
                 </dialog>
               </div>
+              <div class="atlas-climate" hidden></div>
               <div class="atlas-key"></div>
             </div>
             <div class="atlas-panel">
@@ -121,8 +138,9 @@
                 <input type="search" id="atlas-search" placeholder="River, tributary or country" autocomplete="off">
                 <div class="atlas-switch">
                   <button type="button" aria-pressed="true">All rivers</button>
-                  <button type="button" aria-pressed="false">My fieldwork</button>
+                  <button type="button" aria-pressed="false">Rivers I studied</button>
                 </div>
+                <p class="atlas-study-note" hidden>These rivers are part of my research. The observations come from multiple research teams.</p>
                 <div class="atlas-matches" aria-live="polite"></div>
                 <div class="atlas-list"></div>
               </div>
@@ -154,6 +172,8 @@
         <a href="https://doi.org/10.5194/essd-14-4743-2022">Read the paper</a>
         <details>
           <summary>Map methods &amp; credits</summary>
+          <p><strong>Climate.</strong> Mean annual temperature (BIO1, °C) and precipitation (BIO12, mm/year) over land, derived from <a href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1</a> at 2.5 arc minutes for 1970–2000 (<a href="https://doi.org/10.1002/joc.5086">Fick &amp; Hijmans, 2017</a>). These are long-term averages, not conditions at the time of sampling. Ocean relief is for geographic context only. Grey land indicates missing climate data.</p>
+          <p><strong>Marine sediment.</strong> The optional layer uses the <a href="https://doi.org/10.5281/zenodo.8322094">MOSAIC v2.0 archive</a> described by <a href="https://essd.copernicus.org/articles/15/4105/2023/">Paradis et al. (2023), Earth System Science Data, 15, 4105–4125</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The archived SQL file contains 20,851 core entries at 20,290 distinct coordinate pairs, grouped here by exact latitude and longitude. The paper reports 21,539 locations. Marine symbols show positions within the map frame, not a link to a particular river. Bulk sediment total organic carbon (TOC) spans all available depths and replicates at each position. Marine data do not enter MOREPOC summaries, tables or downloads.</p>
           <p><strong>Observations.</strong> Ke, Calmels, Bouchez &amp; Quantin (2022), <a href="https://zenodo.org/records/7055970">MOREPOC v1.1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The release reports 233 locations across 121 river systems. This atlas groups the 3,546 rows by the published river system and, within each system, by identical reported latitude and longitude. Of these, 3,339 rows have coordinates (852 distinct pairs worldwide); 207 have no coordinate pair. Positions are not snapped to channels. A position need not represent a unique station.</p>
           <p><strong>Reading the symbols.</strong> World symbols locate river systems, not sampling positions. Colour shows the unweighted median of numeric records in each group, including unlocated records at world scale. These are not flux-weighted basin estimates. Records can differ in date, method and size fraction. Missing and censored values are excluded from medians but retained in the table. The CSV contains the 26 observation fields; consult the original workbook for reference and method metadata.</p>
           <p><strong>Drainage.</strong> Each map shows a modelled contributing area upstream of one or more selected <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> reaches (Lehner &amp; Grill, 2013), not a watershed delineated at each sample. Boundaries and streams are derived from 15 arc-second HydroSHEDS flow directions. Line width indicates relative upstream grid cell count, not discharge. Catchment matches are approximate, especially in small, coastal, high-latitude and multi-outlet systems. Some views show the wider regional network. The table follows the source classification even for points outside the modelled area.</p>

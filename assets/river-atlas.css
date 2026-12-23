@@ -15,6 +15,21 @@
 .atlas-bar{border-bottom:1px solid var(--line)}
 .atlas-bar h3{color:var(--deep);font:700 1.85rem/1.15 "Iowan Old Style",Georgia,serif;letter-spacing:-.02em;margin:0 auto 0 0;outline:none}
 .atlas-bar label{display:flex;align-items:center;gap:.8rem}
+.atlas-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;max-width:100%}
+.atlas-bar .atlas-overlay{gap:.5rem;color:var(--deep);font-weight:700;cursor:pointer;min-height:38px}
+.atlas-overlay input{margin:0;accent-color:var(--teal);width:17px;height:17px;cursor:pointer}
+#marine-credit{padding:.75rem 1.25rem;background:#e7f3f0;display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .8rem;font-size:.8rem;color:var(--deep)}
+#marine-credit a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.atlas-marine-name{font-weight:700}
+.atlas-marine-name::before{content:"";display:inline-block;background:#63f8eb;width:10px;height:10px;border-radius:50%;border:1px solid #003c49;margin-right:.45rem}
+.atlas-marine-count{font-size:.78rem}
+.atlas-marine{position:absolute;width:100%;left:0;pointer-events:none}
+.atlas-climate{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;padding:.9rem 1.3rem;color:var(--deep);border-bottom:1px solid var(--line);font-size:.82rem}
+.atlas-climate>span{color:#526867;font-size:.76rem}
+.atlas-ramp{display:flex;justify-content:space-between;width:100%;padding-top:.25rem;font-size:.78rem;font-weight:600}
+.atlas-ramp span{flex:1;min-width:0;text-align:center;padding-top:.8rem}
+.atlas-ramp.precipitation{background:linear-gradient(to right,#dbc08b,#e6d7a5,#c8dca8,#86c59e,#4eb5ad,#4397bd,#476fb1,#493d83) center .25rem/87.5% 8px no-repeat}
+.atlas-ramp.temperature{background:linear-gradient(to right,#53478a,#507cc1,#7ab7d6,#ccccce,#f5e7ad,#e8b873,#c86548) center .25rem/85.714% 8px no-repeat}
 .atlas-bar .atlas-back{color:var(--teal);border-right:1px solid var(--line);padding:.65rem 1rem .65rem 0}
 .atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,25%,330px)}
 .atlas-chart{min-width:0;display:flex;flex-direction:column}
@@ -29,6 +44,8 @@
 .atlas-terrain g path:last-child{stroke:#195275a8;stroke-width:1.1}
 .atlas-terrain g.highlight path:first-child{fill:#ffc66e9e;stroke:#fff1ad;stroke-width:2.6}
 .atlas-terrain g.highlight path:last-child{stroke:#124262;stroke-width:1.8}
+.is-climate .atlas-terrain g path:first-child{fill:none;stroke:#fff9}
+.is-climate .atlas-terrain g.highlight path:first-child{stroke:white;stroke-width:3}
 .atlas-dot{position:absolute;transform:translate(-50%,-50%);width:max(var(--size),16px);height:max(var(--size),16px);pointer-events:auto;display:grid;place-items:center}
 .atlas-dot::before,.atlas-list button::before{content:"";display:block;width:var(--size,10px);height:var(--size,10px);border-radius:50%;box-sizing:border-box;background:var(--colour);border:1.4px solid white;box-shadow:0 0 0 1px #152e39b0,0 1px 3px #0e2a3380}
 .atlas-dot.dim{opacity:.45}
@@ -69,9 +86,11 @@
 .atlas-switch{display:flex;border-bottom:1px solid var(--line);margin:.6rem 0 1rem;gap:1rem}
 .atlas-switch button{padding:.6rem 0;font-size:.84rem;color:var(--muted);border-bottom:3px solid transparent}
 .atlas-switch button[aria-pressed="true"]{color:var(--teal);border-color:currentColor}
+.atlas-study-note{font-size:.82rem;line-height:1.5;color:#526867;margin:0 0 .8rem}
 .atlas-list{overflow-y:auto;flex:1 0 220px;position:relative;height:0;margin-top:.4rem;scrollbar-width:thin;scrollbar-color:#9cb3af transparent}
 .atlas-list button{width:100%;padding:.7rem .45rem;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;border-bottom:1px solid #dfe7e2;font-size:.9rem}
 .atlas-list button:hover{background:#e8efeb}
+.atlas-list.is-short{height:auto;flex:1 0 auto}
 .atlas-list button::before{box-shadow:0 0 0 1px #28454435;border:0}
 .atlas-list small{color:var(--muted);font-weight:500;font-size:.82rem}
 .atlas-context{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;color:var(--deep)}
@@ -106,6 +125,7 @@
 .atlas-credit details[open]{flex-basis:100%}
 .atlas-credit p{margin:.75rem 0;font-size:.86rem;max-width:98ch}
 @media(max-width:1020px){
+  .atlas-controls{width:100%;justify-content:space-between}
   .atlas-layout{grid-template-columns:1fr}
   .atlas-panel{border-left:none;border-top:1px solid var(--line)}
   .atlas-list{flex-basis:200px}
@@ -115,14 +135,22 @@
   .atlas-notes{grid-column:1/-1}
   .atlas-locator{max-width:108px}
 }
+@media(max-width:800px){
+  .atlas-controls{display:grid;grid-template-columns:1fr 1fr;gap:.55rem .8rem}
+  .atlas-controls label:not(.atlas-overlay){display:grid;gap:.3rem;min-width:0}
+  .atlas-controls select{width:100%;min-width:0}
+  .atlas-overlay{grid-column:1/-1}
+}
 @media(max-width:640px){
   .atlas-stage:not(.is-zoomed,.is-local) .atlas-dot::before{width:calc(var(--size) * .66);height:calc(var(--size) * .66);border-width:1px}
   .atlas-detail{display:block}
   .atlas-detail label,.atlas-summary{margin:.65rem 0}
   .atlas-frame input,.atlas-frame select{font-size:1rem}
-  .atlas-bar,.atlas-paging,.atlas-panel,.atlas-key{padding:.9rem}
+  .atlas-bar,.atlas-paging,.atlas-panel,.atlas-key,#marine-credit,.atlas-climate{padding:.9rem}
+  .atlas-ramp{font-size:clamp(.59rem,2.9vw,.77rem)}
+  .atlas-controls{grid-template-columns:minmax(0,1fr)}
   .atlas-bar label{width:100%;gap:.5rem;white-space:nowrap}
-  .atlas-metric{flex:1;width:0}
+  .atlas-controls select{font-size:max(16px,1rem)}
   .atlas-bar h3{font-size:1.55rem}
   .atlas-bar{gap:.5rem}
   .atlas-stage:not(.is-local){padding:1rem 0 3.25rem}

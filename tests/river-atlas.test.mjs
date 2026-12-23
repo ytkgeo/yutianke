@@ -49,7 +49,7 @@ test("positions preserve unlocated, repeated and off-map samples", () => {
 test("every system resolves to relief, divide, drainage and an overview", () => {
   const maps = new Set(basins.map(b => b.map));
   assert.deepEqual(new Set(Object.keys(overview)),maps);
-  assert.equal(readdirSync(dir).length,2+2*maps.size);
+  assert.equal(readdirSync(dir).length,3+2*maps.size);
   for (const key of maps) {
     assert.match(key,/^\d+(-\d+)*$/);
     const g = JSON.parse(read(key+".json"));
@@ -61,4 +61,34 @@ test("every system resolves to relief, divide, drainage and an overview", () => 
   }
   assert.equal(read("earth.webp").toString("ascii",8,12),"WEBP");
   assert.equal(basins.find(b => b.name === "Tombigbee").map, "70781306");
+});
+
+test("every extent has precipitation and temperature maps alongside the default relief", () => {
+  const keys = ["earth", ...Object.keys(overview)];
+  assert.equal(readdirSync(new URL("layers/",dir)).length,1 + keys.length*2);
+  for (const key of keys) {
+    for (const layer of ["precipitation","temperature"]) {
+      const path = "layers/" + key + "-" + layer + ".webp";
+      assert.equal(read(path).toString("ascii",8,12),"WEBP",path);
+    }
+  }
+});
+
+test("MOSAIC v2.0 archive positions preserve distinct coordinates, core counts and bulk TOC ranges", () => {
+  const {sites,maps} = JSON.parse(read("layers/mosaic.json"));
+  assert.equal(sites.length,20290);
+  assert.equal(new Set(sites.map(([lat,lon]) => lat+","+lon)).size,sites.length);
+  const sum = i => sites.reduce((n,site) => n+site[i],0);
+  assert.equal(sum(2),20851);
+  assert.equal(sum(3),39487);
+  assert.equal(sum(4),31232);
+  for (const [lat,lon,cores,samples,n,min,max,x,y] of sites) {
+    assert.ok(Math.abs(lat)<=90 && Math.abs(lon)<=180 && cores>0 && samples>=0);
+    assert.ok(n ? Number.isFinite(min) && min>=0 && max>=min && max<=100 : min===null && max===null);
+    assert.ok(x>=0 && x<=2000 && y>=0 && y<=height);
+  }
+  assert.deepEqual(Object.keys(maps).sort(),Object.keys(overview).sort());
+  for (const positions of Object.values(maps)) {
+    for (const [i,x,y] of positions) assert.ok(sites[i] && x>=0 && x<=1000 && y>=0 && y<=720);
+  }
 });
