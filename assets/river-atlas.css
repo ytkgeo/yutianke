@@ -22,6 +22,9 @@
 #marine-credit a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .atlas-marine-name{font-weight:700}
 .atlas-marine-name::before{content:"";display:inline-block;background:#63f8eb;width:10px;height:10px;border-radius:50%;border:1px solid #003c49;margin-right:.45rem}
+#marine-credit.shared .atlas-marine-name::before,.atlas-symbols span:last-child::before{border-radius:0;transform:rotate(45deg);width:9px;height:9px;background:var(--deep)}
+#marine-credit .atlas-overlay{display:flex;gap:.45rem;align-items:center;cursor:pointer;font-size:.78rem}
+#marine-credit input{flex-shrink:0}
 .atlas-marine-count{font-size:.78rem}
 .atlas-marine{position:absolute;width:100%;left:0;pointer-events:none}
 .atlas-climate{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;padding:.9rem 1.3rem;color:var(--deep);border-bottom:1px solid var(--line);font-size:.82rem}
@@ -75,6 +78,8 @@
 .atlas-compass{top:15px;right:25px;font-size:.8rem}
 .atlas-compass::after{content:"";display:block;background:linear-gradient(90deg,#092937 50%,white 50%);width:16px;height:27px;margin-left:-3px;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}
 .atlas-key{padding:1.1rem 1.3rem;color:var(--deep);font-size:.82rem}
+.atlas-symbols{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem 1.25rem}
+.atlas-symbols span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--deep);border-radius:50%;margin-right:.45rem}
 .atlas-key p,.atlas-notes p,.atlas-list p{font-size:.82rem;line-height:1.5;color:#526867;margin:.75rem 0 0}
 .atlas-bins{display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem}
 .atlas-bins span{flex:1 0 auto;white-space:nowrap;font-size:.77rem;font-weight:600;border-top:7px solid var(--colour);padding:.25rem .5rem 0 0}
@@ -156,8 +161,14 @@
   .atlas-stage:not(.is-local){padding:1rem 0 3.25rem}
   .atlas-zoom{bottom:8px;right:8px}
   .atlas-zoom button{width:39px;height:39px}
+  .atlas-symbols{flex-direction:column}
   .atlas-bins{display:grid;grid-template-columns:repeat(3,1fr);row-gap:.6rem}
   .atlas-bins span:last-child{margin:0}
+  .atlas-bins.radiocarbon{grid-template-columns:repeat(5,1fr) auto;gap:0}
+  .atlas-bins.radiocarbon span:last-child{margin-left:.9rem;padding-right:0}
+  /* Mark the four boundaries instead of wrapping the five intervals onto two lines. */
+  .atlas-bins [data-boundary]{font-size:0;padding-right:0}
+  .atlas-bins [data-boundary]::after{content:attr(data-boundary);font-size:.77rem;display:inline-block;transform:translateX(-50%)}
   .atlas-hint{bottom:auto;top:5px;max-width:95%;font-size:.72rem;padding:.25rem .45rem}
   .atlas-compass{right:15px;top:8px}
   .atlas-scale{bottom:15px}

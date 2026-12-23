@@ -92,3 +92,21 @@ test("MOSAIC v2.0 archive positions preserve distinct coordinates, core counts a
     for (const [i,x,y] of positions) assert.ok(sites[i] && x>=0 && x<=1000 && y>=0 && y<=720);
   }
 });
+
+test("MOSAIC sediment TOC Δ¹⁴C uses measured samples only, grouped by position", () => {
+  const {sites,radiocarbon} = JSON.parse(read("layers/mosaic.json"));
+  const bins = [0,0,0,0,0];
+  let samples = 0;
+  for (const [index,{median,n}] of Object.entries(radiocarbon)) {
+    assert.ok(Number.isFinite(median));
+    assert.ok(Number.isInteger(n) && n > 0 && n <= sites[index][3]);
+    samples += n;
+    bins[[-700,-400,-200,0].filter(t => median >= t).length]++;
+  }
+  assert.equal(samples,2344);
+  assert.equal(Object.keys(radiocarbon).length,1518);
+  assert.deepEqual(bins,[58,292,741,415,12]);
+  const at = (a,b) => radiocarbon[sites.findIndex(([lat,lon]) => lat === a && lon === b)];
+  assert.deepEqual(at(74.67,172.39),{median:-512.93,n:9});
+  assert.equal(at(2,-140),undefined);
+});

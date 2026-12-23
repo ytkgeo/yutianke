@@ -18,6 +18,7 @@ const metrics = {
   perc_tn: ["Nitrogen content", "wt %", [0.05, 0.1, 0.25, 0.5]],
   alsi_ratio: ["Al / Si", "mass ratio", [0.1, 0.2, 0.3, 0.4]]
 };
+const radiocarbon = "D14C_poc";
 const studiedRivers = {
   Yukon: "Yukon",
   Changjiang: "Yangtze River",
@@ -30,6 +31,7 @@ const metric = $(".atlas-metric");
 const basemap = $(".atlas-basemap");
 const climateKey = $(".atlas-climate");
 const marineToggle = $("#atlas-mosaic");
+const unmeasured = $("#atlas-unmeasured");
 const marineCredit = $("#marine-credit");
 const marineCount = $(".atlas-marine-count");
 const canvas = $(".atlas-marine");
@@ -71,12 +73,13 @@ let zoom = 1, tx = 0, ty = 0, drag;
 let markers = [];
 let regions = new Map();
 let results = [];
+function bin(value) {
+  return metrics[metric.value][2].filter(t => value >= t).length;
+}
 function stats(data) {
   const numbers = data.map(r => r[metric.value]).filter(Number.isFinite).sort((a, b) => a - b);
   const n = numbers.length;
   const median = n ? (numbers[(n - 1) >> 1] + numbers[n >> 1]) / 2 : null;
-  const limits = metrics[metric.value][2];
-  const bin = value => limits.filter(t => value >= t).length;
   const bins = [0, 0, 0, 0, 0];
   for (const number of numbers) bins[bin(number)]++;
   const value = n ? Number(median.toPrecision(4)).toString() : "No numeric data";
@@ -85,18 +88,28 @@ function stats(data) {
 function legend() {
   const [label, unit, breaks] = metrics[metric.value];
   const key = $(".atlas-key");
-  const title = element("strong", "", "MOREPOC · Median " + label + " (" + unit + ")");
+  const delta = metric.value === radiocarbon;
+  const shared = delta && !canvas.hidden;
+  const title = element("div", "atlas-symbols");
+  title.append(element("strong", "", shared ? "Median Δ¹⁴C (‰)" : "MOREPOC · Median " + label + " (" + unit + ")"));
+  if (shared) title.append(element("span", "", "MOREPOC · River POC"), element("span", "", "MOSAIC · Sediment TOC"));
   const scale = element("div", "atlas-bins");
+  scale.classList.toggle("radiocarbon", delta);
   const names = [...intervals(breaks), "No value"];
   names.forEach((name, i) => {
     const tick = element("span", "", name);
     tick.style.setProperty("--colour", colours[i]);
+    if (delta && i < names.length - 1) {
+      tick.dataset.boundary = i ? breaks[i-1] : "";
+      tick.title = name;
+    }
     scale.append(tick);
   });
   const description = basin
     ? "Each river dot marks a reported position. Blue lines show modelled drainage. Select a river dot to filter records."
     : "River dots locate systems, not samples. Larger dots indicate more records. Select a river dot to open its drainage map.";
-  key.replaceChildren(title, scale, element("p", "", description));
+  const marineTip = shared && marineGroups.size ? " Select a diamond for sediment details." : "";
+  key.replaceChildren(title, scale, element("p", "", description + marineTip));
 }
 
 function climateLegend() {
@@ -113,17 +126,38 @@ function climateLegend() {
 // Marine positions are an independent geographic overlay. They never enter
 // the river selection, medians, record counts or CSV.
 let marineData, marineRequest, marineFrame, marinePick;
-let marinePoints = [];
+const marineGroups = new Map();
 function indexMarine() {
   marinePick = null;
+  marineGroups.clear();
   if (!marineToggle.checked || !marineData) return;
+  const shared = metric.value === radiocarbon;
+  marineCredit.classList.toggle("shared", shared);
   // Site rows end in Equal Earth x/y. Catchment views carry local x/y by site index.
-  marinePoints = basin
+  const positions = basin
     ? marineData.maps[basin.map].map(([i,x,y]) => [i,x/1000,y/720])
     : marineData.sites.map((r,i) => [i,r[7]/2000,r[8]/db.height]);
-  marineCount.textContent = marinePoints.length
-    ? count(marinePoints.length) + (marinePoints.length === 1 ? " position" : " positions") + " · Select a turquoise point for details."
-    : "No marine positions in this map.";
+  // Draw missing values first so that measured sites remain visible.
+  if (shared && unmeasured.checked) marineGroups.set(colours[5], []);
+  let measured = 0;
+  for (const point of positions) {
+    let colour = "#63f8eb";
+    if (shared) {
+      const value = marineData.radiocarbon[point[0]]?.median;
+      if (Number.isFinite(value)) {
+        measured++;
+        colour = colours[bin(value)];
+      } else if (unmeasured.checked) colour = colours[5];
+      else continue;
+    }
+    if (!marineGroups.has(colour)) marineGroups.set(colour, []);
+    marineGroups.get(colour).push(point);
+  }
+  unmeasured.parentElement.hidden = !shared || measured === positions.length;
+  const total = count(positions.length) + (positions.length === 1 ? " position" : " positions");
+  marineCount.textContent = !positions.length ? "No marine positions on this map."
+    : shared ? "Sediment TOC Δ¹⁴C: " + count(measured) + " of " + total + "."
+    : total + " · Locations only. Choose Δ¹⁴C for a shared scale.";
   canvas.hidden = false;
   drawMarine();
 }
@@ -132,12 +166,20 @@ async function toggleMarine() {
   canvas.hidden = true;
   marinePick = null;
   showSelection();
+  legend();
   if (!marineToggle.checked) return;
+  if (metric.value !== radiocarbon) {
+    metric.value = radiocarbon;
+    basin ? detail() : world();
+  }
+  unmeasured.checked = false;
+  unmeasured.parentElement.hidden = true;
   marineCount.textContent = "Loading marine positions…";
   try {
-    marineRequest ??= read("layers/mosaic.json");
+    marineRequest ??= read("layers/mosaic.json?v=delta14c");
     marineData = await marineRequest;
     indexMarine();
+    legend();
   } catch {
     marineRequest = null;
     marineCount.replaceChildren("Marine layer unavailable. ", button("Retry", toggleMarine));
@@ -157,21 +199,37 @@ function drawMarine() {
     canvas.height = Math.round((h + 2 * pad) * ratio);
     const ctx = canvas.getContext("2d");
     ctx.setTransform(ratio,0,0,ratio,0,pad * ratio);
-    const radius = basin ? 3 : Math.min(3, Math.max(1.1, w / 650) * Math.sqrt(zoom));
-    // Batch the sites into a single path, keeping their radius in screen pixels.
-    ctx.beginPath();
-    for (const [,x,y] of marinePoints) {
-      const left = ((x-.5)*zoom+.5)*w + tx;
-      const top = ((y-.5)*zoom+.5)*h + ty;
-      if (left < -4 || left > w+4 || top < -pad || top > h+pad) continue;
-      ctx.moveTo(left+radius,top);
-      ctx.arc(left,top,radius,0,2*Math.PI);
+    const shared = metric.value === radiocarbon;
+    const size = basin ? 5 : Math.min(5, Math.max(2.6, w / 235) * Math.sqrt(zoom));
+    // One path per colour, with a white edge on measured diamonds.
+    for (const [colour, points] of marineGroups) {
+      const measured = shared && colour !== colours[5];
+      const radius = measured ? size : size / 2;
+      ctx.beginPath();
+      for (const [,x,y] of points) {
+        const left = ((x-.5)*zoom+.5)*w + tx;
+        const top = ((y-.5)*zoom+.5)*h + ty;
+        if (left < -radius || left > w+radius || top < -pad || top > h+pad) continue;
+        ctx.moveTo(left+radius,top);
+        if (shared) {
+          ctx.lineTo(left,top+radius);
+          ctx.lineTo(left-radius,top);
+          ctx.lineTo(left,top-radius);
+          ctx.closePath();
+        } else ctx.arc(left,top,radius,0,2*Math.PI);
+      }
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#003c49";
+      ctx.lineWidth = measured ? 2.4 : 1.4;
+      ctx.stroke();
+      if (measured) {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+      ctx.fillStyle = colour;
+      ctx.fill();
     }
-    ctx.strokeStyle = "#003c49";
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-    ctx.fillStyle = "#63f8eb";
-    ctx.fill();
     if (marinePick) {
       const [,x,y] = marinePick;
       ctx.beginPath();
@@ -196,19 +254,29 @@ stage.addEventListener("click", event => {
   const y = event.clientY - rect.top - h/2 - ty;
   marinePick = null;
   let nearest = 10;
-  for (const point of marinePoints) {
-    const d = Math.hypot(x-(point[1]-.5)*zoom*w, y-(point[2]-.5)*zoom*h);
-    if (d < nearest) {
-      nearest = d;
-      marinePick = point;
+  for (const points of marineGroups.values()) {
+    for (const point of points) {
+      const d = Math.hypot(x-(point[1]-.5)*zoom*w, y-(point[2]-.5)*zoom*h);
+      if (d <= nearest) {
+        nearest = d;
+        marinePick = point;
+      }
     }
   }
   drawMarine();
   if (!marinePick) return showSelection();
   const [lat,lon,cores,samples,n,low,high] = marineData.sites[marinePick[0]];
-  const toc = n ? (low === high ? low : low + "–" + high) + " wt % (n=" + count(n) + ")" : "not reported";
-  hint.textContent = "MOSAIC · " + lat + "°, " + lon + "° · " + cores + (cores===1 ? " core" : " cores") +
-    " · " + count(samples) + (samples===1 ? " sample" : " samples") + " · Bulk sediment TOC: " + toc;
+  const where = "MOSAIC · " + lat + "°, " + lon + "° · ";
+  if (metric.value === radiocarbon) {
+    const result = marineData.radiocarbon[marinePick[0]];
+    const value = result ? Number(result.median.toPrecision(4)) + " ‰ (" + count(result.n) +
+      (result.n === 1 ? " sample)" : " samples)") : "not reported";
+    hint.textContent = where + "Median sediment TOC Δ¹⁴C: " + value;
+  } else {
+    const toc = n ? (low === high ? low : low + "–" + high) + " wt % (n=" + count(n) + ")" : "not reported";
+    hint.textContent = where + cores + (cores===1 ? " core" : " cores") +
+      " · " + count(samples) + (samples===1 ? " sample" : " samples") + " · Bulk sediment TOC: " + toc;
+  }
   hint.hidden = false;
 });
 
@@ -648,7 +716,11 @@ function start(data) {
     b.search = normalized([b.label, ...unique(b.rows.flatMap(r => [r.riv_id, r.country, r.cont]))].join(" "));
   }
   db.basins.sort((a,b) => b.rows.length - a.rows.length || a.name.localeCompare(b.name));
-  for (const [id,[name,unit]] of Object.entries(metrics)) metric.add(new Option(name + " (" + unit + ")", id));
+  for (const [id,[name,unit]] of Object.entries(metrics)) {
+    const label = id === radiocarbon ? "Δ¹⁴C" : name;
+    metric.add(new Option(label + " (" + unit + ")", id));
+  }
+  metric.value = radiocarbon;
   $(".atlas-status").hidden = true;
   $(".atlas-app").hidden = false;
   $(".atlas-back").onclick = () => selectBasin(null);
@@ -656,7 +728,11 @@ function start(data) {
   basemap.onchange = loadMap;
   marineToggle.checked = false;
   marineToggle.onchange = toggleMarine;
-  metric.onchange = () => basin ? detail() : world();
+  unmeasured.onchange = () => {showSelection(); indexMarine();};
+  metric.onchange = () => {
+    indexMarine();
+    basin ? detail() : world();
+  };
   river.onchange = () => {reset(); updatePositions();};
   locationMenu.onchange = () => {reset(); detail();};
   find.oninput = () => {reset(); world();};
