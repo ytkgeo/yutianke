@@ -26,7 +26,8 @@ const studiedRivers = {
   Zhujiang: "Pearl River",
   Heilongjiang: "Amur River"
 };
-const colours = ["#fff1ab", "#ffc445", "#f47932", "#c33746", "#782753", "#86959d"];
+const colours = ["#fff1ab", "#ffc445", "#f47932", "#c33746", "#782753"];
+const missingColour = "#86959d";
 const metric = $(".atlas-metric");
 const basemap = $(".atlas-basemap");
 const climateKey = $(".atlas-climate");
@@ -76,6 +77,11 @@ let results = [];
 function bin(value) {
   return metrics[metric.value][2].filter(t => value >= t).length;
 }
+function binColour(i) {
+  // Keep intervals in ascending order. Only radiocarbon depletion darkens the low end.
+  const depletedIsDark = metric.value === radiocarbon || metric.value === "F14C";
+  return colours[depletedIsDark ? colours.length - 1 - i : i];
+}
 function stats(data) {
   const numbers = data.map(r => r[metric.value]).filter(Number.isFinite).sort((a, b) => a - b);
   const n = numbers.length;
@@ -83,7 +89,7 @@ function stats(data) {
   const bins = [0, 0, 0, 0, 0];
   for (const number of numbers) bins[bin(number)]++;
   const value = n ? Number(median.toPrecision(4)).toString() : "No numeric data";
-  return { n, bins, value, colour: colours[n ? bin(median) : 5] };
+  return { n, bins, value, colour: n ? binColour(bin(median)) : missingColour };
 }
 function legend() {
   const [label, unit, breaks] = metrics[metric.value];
@@ -98,7 +104,7 @@ function legend() {
   const names = [...intervals(breaks), "No value"];
   names.forEach((name, i) => {
     const tick = element("span", "", name);
-    tick.style.setProperty("--colour", colours[i]);
+    tick.style.setProperty("--colour", i === names.length - 1 ? missingColour : binColour(i));
     if (delta && i < names.length - 1) {
       tick.dataset.boundary = i ? breaks[i-1] : "";
       tick.title = name;
@@ -138,7 +144,7 @@ function indexMarine() {
     ? marineData.maps[basin.map].map(([i,x,y]) => [i,x/1000,y/720])
     : marineData.sites.map((r,i) => [i,r[7]/2000,r[8]/db.height]);
   // Draw missing values first so that measured sites remain visible.
-  if (shared && unmeasured.checked) marineGroups.set(colours[5], []);
+  if (shared && unmeasured.checked) marineGroups.set(missingColour, []);
   let measured = 0;
   for (const point of positions) {
     let colour = "#63f8eb";
@@ -146,8 +152,8 @@ function indexMarine() {
       const value = marineData.radiocarbon[point[0]]?.median;
       if (Number.isFinite(value)) {
         measured++;
-        colour = colours[bin(value)];
-      } else if (unmeasured.checked) colour = colours[5];
+        colour = binColour(bin(value));
+      } else if (unmeasured.checked) colour = missingColour;
       else continue;
     }
     if (!marineGroups.has(colour)) marineGroups.set(colour, []);
@@ -203,7 +209,7 @@ function drawMarine() {
     const size = basin ? 5 : Math.min(5, Math.max(2.6, w / 235) * Math.sqrt(zoom));
     // One path per colour, with a white edge on measured diamonds.
     for (const [colour, points] of marineGroups) {
-      const measured = shared && colour !== colours[5];
+      const measured = shared && colour !== missingColour;
       const radius = measured ? size : size / 2;
       ctx.beginPath();
       for (const [,x,y] of points) {
@@ -632,7 +638,7 @@ function detail() {
     stat.bins.forEach((n,i) => {
       const bar = element("span", "", n || "");
       bar.title = names[i] + " " + unit + " in this bin: " + n;
-      bar.style.setProperty("--colour", colours[i]);
+      bar.style.setProperty("--colour", binColour(i));
       bar.style.setProperty("--height", 34 * n / Math.max(...stat.bins) + "px");
       bars.append(bar);
     });

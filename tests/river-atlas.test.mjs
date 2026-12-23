@@ -7,6 +7,22 @@ const read = name => readFileSync(new URL(name, dir));
 const { fields, basins, height, overview } = JSON.parse(read("observations.json"));
 const rows = basins.flatMap(b => b.rows);
 
+test("Home hosts the atlas between publications and field photos, with links from other pages", () => {
+  const page = name => readFileSync(new URL("../" + name + ".html", import.meta.url), "utf8");
+  const home = page("index");
+  const sections = home.match(/<section\b[^>]*>/g);
+  const atlas = sections.findIndex(tag => tag.includes('id="morepoc"'));
+  assert.equal(sections.filter(tag => tag.includes('id="morepoc"')).length, 1);
+  assert.match(sections[atlas - 1], /publications-preview/);
+  assert.match(sections[atlas + 1], /field-film-section/);
+  assert.match(home, /src="assets\/river-atlas\.js/);
+  assert.match(home, /href="assets\/river-atlas\.css/);
+  assert.doesNotMatch(page("about"), /id="morepoc"|assets\/river-atlas\./);
+  for (const name of ["about", "publications", "latest-updates"]) {
+    assert.match(page(name), /href="index\.html#morepoc"/);
+  }
+});
+
 test("MOREPOC v1.1 observation fields and numeric coverage match the published release", () => {
   assert.equal(fields.length, 26);
   assert.equal(fields[0], "bas_id");
