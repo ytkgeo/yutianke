@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { FIELD_SITES, BASIN_SOURCE_FRAME, pathsToGeoJSON, projectFieldSite, createFieldGlobe } from "../assets/field-globe.js";
 import { createFlatProjection, morepocLocations } from "../assets/map-geometry.js";
+import { FIELD_BASINS, atlasPositions, basinProjection } from "../assets/field-basins.js";
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -11,6 +12,44 @@ for (const file of ["vendor/d3-array-3.2.4.min.js", "vendor/d3-geo-3.1.1.min.js"
   vm.runInContext(readFileSync(new URL("../assets/" + file, import.meta.url), "utf8"), sandbox);
 }
 const geo = sandbox.d3;
+const atlas = JSON.parse(readFileSync(new URL("../assets/morepoc/observations.json", import.meta.url)));
+
+test("field sites match the campaign index and map to just three study basins", () => {
+  const page = readFileSync(new URL("../latest-updates.html", import.meta.url), "utf8");
+  const campaigns = page.split('id="field-work-list"')[1].split('</section>')[0];
+  assert.equal(FIELD_SITES.length, 7);
+  assert.deepEqual(new Set(FIELD_SITES.map(site => site.basin)), new Set(Object.keys(FIELD_BASINS)));
+  for (const site of FIELD_SITES) {
+    const town = site.label.split(/[, ]/)[0];
+    const dates = [...campaigns.matchAll(/<small>([^<]+)<\/small>/g)]
+      .filter(([, text]) => text.includes(town)).map(([, text]) => text.match(/20\d\d/)[0]);
+    assert.equal([...new Set(dates)].sort().join(", "), site.years, town);
+    assert.ok(page.split('data-field-site="' + site.id + '"')[1].split('</button>')[0].includes(site.years));
+  }
+});
+
+test("relief panels align with the atlas and retain distinct reported positions", () => {
+  const positions = atlasPositions(atlas);
+  assert.equal(positions.length, 852);
+  for (const [id, basin] of Object.entries(FIELD_BASINS)) {
+    const source = atlas.basins.find(b => b.name === basin.dataset);
+    assert.equal(source.map, basin.map);
+    const local = positions.filter(point => point.basins.has(basin.dataset));
+    assert.equal(local.length, { yukon: 4, amur: 18, yellow: 12 }[id]);
+    const { scale } = JSON.parse(readFileSync(new URL("../assets/morepoc/" + basin.map + ".json", import.meta.url)));
+    const project = basinProjection(basin, scale, geo);
+    for (const row of source.rows) {
+      const point = row.at(-1);
+      if (!point) continue;
+      const [x, y] = project([row[atlas.fields.indexOf("lon") - 1], row[atlas.fields.indexOf("lat") - 1]]);
+      assert.ok(Math.hypot(point[0] - x, point[1] - y) < .01, id);
+    }
+    for (const site of FIELD_SITES.filter(s => s.basin === id)) {
+      const [x, y] = project([site.longitude, site.latitude]);
+      assert.ok(x >= 0 && x <= 1000 && y >= 0 && y <= 720, site.id);
+    }
+  }
+});
 
 test("the flat map splits dateline polygons and retains northern land", () => {
   const projection = createFlatProjection(geo);
@@ -96,12 +135,13 @@ test("each site can be centered on the tilted globe and its antipode is hidden",
   }
 });
 
-test("paused and hidden globes stop scheduling frames; rotation does not resize the canvas", () => {
+test("paused and hidden globes stop scheduling frames; rotation does not resize the canvas", async () => {
   const element = () => ({
     dataset: {}, hidden: false, listeners: new Map(),
     addEventListener(event, handler) { this.listeners.set(event, handler); },
     removeEventListener(event) { this.listeners.delete(event); },
     attributes: {},
+    getAttribute(name) { return this.attributes[name]; },
     setAttribute(name, value) { this.attributes[name] = value; },
   });
   let dataDots = 0;
@@ -129,7 +169,7 @@ test("paused and hidden globes stop scheduling frames; rotation does not resize 
   const doc = Object.assign(element(), { hidden: false });
   const win = {
     d3: geo, WORLD_LAND: sandbox.window.WORLD_LAND, devicePixelRatio: 3,
-    MOREPOC_FIELDS: sandbox.window.MOREPOC_FIELDS, MOREPOC_SITES: sandbox.window.MOREPOC_SITES,
+    fetch: async () => ({ ok: true, json: async () => atlas }),
     matchMedia: () => motion, performance: { now: () => time },
     requestAnimationFrame(callback) { frames.set(++nextFrame, callback); return nextFrame; },
     cancelAnimationFrame(id) { frames.delete(id); },
@@ -159,12 +199,12 @@ test("paused and hidden globes stop scheduling frames; rotation does not resize 
   assert.equal(backingWrites, 2);
   assert.equal(dataToggle.attributes["aria-pressed"], "false");
   assert.equal(dataDots, 0);
-  dataToggle.listeners.get("click")();
+  await dataToggle.listeners.get("click")();
   advance();
   assert.equal(dataToggle.attributes["aria-pressed"], "true");
   assert.ok(dataDots > 0);
   assert.equal(frames.size, 0);
-  dataToggle.listeners.get("click")();
+  await dataToggle.listeners.get("click")();
   dataDots = 0;
   advance();
   assert.equal(dataDots, 0);

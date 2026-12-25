@@ -9,17 +9,16 @@
   <link rel="icon" href="assets/favicon-k-32.png?v=k-scroll-20261006" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/favicon-k-180.png?v=k-scroll-20261006" sizes="180x180">
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/site-enhancements.css?v=map-headers-20261006">
+  <link rel="stylesheet" href="assets/site-enhancements.css?v=field-basins">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="assets/script.js" defer></script>
   <script src="assets/analytics-privacy.js" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ef0f36de-5029-474d-8e68-99545c7f9ebd" data-domains="ytkgeo.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="sanitizeSiteAnalytics"></script>
-  <script src="assets/morepoc-sites.js" defer></script>
   <script src="assets/world-land.js" defer></script>
   <script src="assets/hydrobasins-map.js" defer></script>
   <script src="assets/vendor/d3-array-3.2.4.min.js" defer></script>
   <script src="assets/vendor/d3-geo-3.1.1.min.js" defer></script>
-  <script type="module" src="assets/field-globe.js?v=morepoc-layer-20261006"></script>
+  <script type="module" src="assets/field-globe.js?v=field-basins"></script>
   <title>Latest Updates | Yutian Ke</title>
 </head>
 <body class="academic-site">
@@ -110,48 +109,54 @@
           <div class="field-globe-copy">
             <p class="section-kicker">Field sites</p>
             <h2 id="field-globe-heading">Rivers that connect the field record</h2>
-            <p>Seven field locations across Alaska and China. Choose a site to bring its landscape into view.</p>
+            <p>My fieldwork spans three river basins in Alaska and China. Select a site to see where it lies in the river network.</p>
             <p class="sr-only" data-field-globe-status aria-live="polite">Seven field locations are marked on the globe.</p>
-            <div class="field-globe-sites" role="group" aria-label="Alaska field sites">
-              <h3>Alaska</h3>
+            <div class="field-globe-sites" role="group" aria-label="Yukon River basin, Alaska">
+              <h3>Yukon River basin <span>Alaska</span></h3>
               <div class="field-globe-site-list">
-                <button type="button" data-field-site="huslia" aria-pressed="false"><strong>Huslia</strong><span>2024, 2026</span></button>
+                <button type="button" data-field-site="huslia" aria-pressed="false"><strong>Huslia</strong><span>2022, 2023, 2024, 2026</span></button>
                 <button type="button" data-field-site="beaver" aria-pressed="false"><strong>Beaver</strong><span>2022, 2023</span></button>
                 <button type="button" data-field-site="alakanuk" aria-pressed="false"><strong>Alakanuk</strong><span>2023</span></button>
               </div>
             </div>
-            <div class="field-globe-sites" role="group" aria-label="China field sites">
-              <h3>China</h3>
-              <div class="field-globe-site-list" data-region="china">
+            <div class="field-globe-sites" role="group" aria-label="Amur River basin, China">
+              <h3>Amur (Heilongjiang) basin <span>China</span></h3>
+              <div class="field-globe-site-list">
                 <button type="button" data-field-site="fuyuan" aria-pressed="false"><strong>Fuyuan</strong><span>2018</span></button>
-                <button type="button" data-field-site="pingliang" aria-pressed="false"><strong>Pingliang</strong><span>2014, 2016</span></button>
-                <button type="button" data-field-site="baiyin-jingtai" aria-pressed="false"><strong>Baiyin / Jingtai</strong><span>2015</span></button>
-                <button type="button" data-field-site="linxia" aria-pressed="false"><strong>Linxia</strong><span>2015</span></button>
               </div>
             </div>
-            <p class="field-globe-source">Coastlines: Natural Earth. Basin outlines: HydroATLAS. <a href="index.html#morepoc">MOREPOC v1.1 data</a>.</p>
+            <div class="field-globe-sites" role="group" aria-label="Yellow River basin, China">
+              <h3>Yellow River basin <span>China</span></h3>
+              <div class="field-globe-site-list">
+                <button type="button" data-field-site="baiyin-jingtai" aria-pressed="false"><strong>Baiyin / Jingtai</strong><span>2015</span></button>
+                <button type="button" data-field-site="linxia" aria-pressed="false"><strong>Linxia</strong><span>2015</span></button>
+                <button type="button" data-field-site="pingliang" aria-pressed="false"><strong>Pingliang</strong><span>2014, 2016</span></button>
+              </div>
+            </div>
           </div>
           <div class="field-globe-stage">
             <div class="field-globe-toolbar">
               <div class="field-globe-views" role="group" aria-label="Globe views">
-                <button type="button" data-field-view="pacific" aria-pressed="false">Pacific</button>
+                <button type="button" data-field-view="pacific" aria-pressed="true">Globe</button>
                 <button type="button" data-field-view="alaska" aria-pressed="false">Alaska</button>
                 <button type="button" data-field-view="china" aria-pressed="false">China</button>
               </div>
-              <button class="field-globe-toggle" type="button" data-field-globe-toggle aria-label="Pause globe rotation">Pause</button>
-            </div>
-            <div class="field-globe-data">
-              <button type="button" data-field-morepoc aria-pressed="false">Show MOREPOC locations</button>
-              <span data-field-morepoc-count hidden></span>
+              <button class="field-globe-toggle" type="button" data-field-globe-toggle aria-label="Start globe rotation">Rotate</button>
+              <strong data-field-basin-title hidden></strong>
             </div>
             <p class="field-globe-loading" data-field-globe-loading>Preparing the field map...</p>
             <canvas data-field-globe-canvas tabindex="0" role="img" aria-label="Field-site globe. Drag horizontally or use arrow keys to rotate. Field sites can also be selected from the buttons.">Field locations and campaign years are listed alongside.</canvas>
             <div class="field-globe-readout">
-              <strong data-field-globe-label>Seven places, one field record</strong>
-              <span data-field-globe-detail>Choose a site, or drag the globe to explore.</span>
-              <div class="field-globe-key"><span>Field site</span><span>Visited basin</span><span data-field-morepoc-key hidden>MOREPOC location</span></div>
+              <strong data-field-globe-label>North Pacific</strong>
+              <span data-field-globe-detail>Choose a field site to open its basin map.</span>
+              <div class="field-globe-key"><span>Field site</span><span data-field-basin-key>River basin</span><span data-field-morepoc-key hidden>MOREPOC location</span></div>
+              <div class="field-globe-data">
+                <button type="button" data-field-morepoc aria-pressed="false">Show MOREPOC locations</button>
+                <span data-field-morepoc-count hidden></span>
+              </div>
             </div>
           </div>
+          <p class="field-globe-source">Field locations are approximate. Maps: Natural Earth, HydroATLAS, HydroSHEDS and NOAA ETOPO 2022. <a href="index.html#morepoc">MOREPOC v1.1</a> compiles data from published studies.</p>
         </section>
       </div>
     </section>

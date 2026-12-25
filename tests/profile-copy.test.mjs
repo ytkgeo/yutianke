@@ -39,6 +39,8 @@ test('the About research framework presents a schematic and concise links to rel
     const profile = fs.readFileSync(new URL('../assets/' + layout, import.meta.url), 'utf8');
     const pillars = [...profile.matchAll(/>(Source|Transport|Fate):</g)].map(match => match[1]);
     assert.deepEqual(pillars, ['Source', 'Transport', 'Fate']);
+    assert.match(profile, /id="overbank-organic-matter"/);
+    assert.doesNotMatch(profile, /id="buried-mud"/);
     for (const label of ['Permafrost thaw', 'Dam construction', 'Flocculation', 'Mud floc', 'Organic matter', 'Bank erosion', 'Burial', 'River migration']) {
       assert.ok(profile.includes(label), layout + ': ' + label);
     }

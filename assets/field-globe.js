@@ -1,21 +1,25 @@
-import { pathsToGeoJSON, BASIN_SOURCE_FRAME, morepocLocations } from "./map-geometry.js";
+import { pathsToGeoJSON, BASIN_SOURCE_FRAME } from "./map-geometry.js";
+import { FIELD_BASINS, atlasPositions, callout, drawRelief, loadBasin } from "./field-basins.js";
 export { pathsToGeoJSON, BASIN_SOURCE_FRAME } from "./map-geometry.js";
 
 export const FIELD_SITES = [
-  { id: "huslia", label: "Huslia, Alaska", latitude: 65.7, longitude: -156.4, years: "2024, 2026" },
-  { id: "beaver", label: "Beaver, Alaska", latitude: 66.4, longitude: -147.4, years: "2022, 2023" },
-  { id: "alakanuk", label: "Alakanuk, Alaska", latitude: 62.7, longitude: -164.6, years: "2023" },
-  { id: "fuyuan", label: "Fuyuan, China", latitude: 48.4, longitude: 134.3, years: "2018" },
-  { id: "pingliang", label: "Pingliang, China", latitude: 35.5, longitude: 106.7, years: "2014, 2016" },
-  { id: "baiyin-jingtai", label: "Baiyin and Jingtai, China", latitude: 37.2, longitude: 104.1, years: "2015" },
-  { id: "linxia", label: "Linxia, China", latitude: 35.6, longitude: 103.2, years: "2015" },
+  { id: "huslia", label: "Huslia, Alaska", latitude: 65.7, longitude: -156.4, years: "2022, 2023, 2024, 2026", basin: "yukon", anchor: [210, 155], campaigns: "Yukon River (2022, 2023) · Koyukuk River (2024, 2026)" },
+  { id: "beaver", label: "Beaver, Alaska", latitude: 66.4, longitude: -147.4, years: "2022, 2023", basin: "yukon", anchor: [580, 165], setting: "Yukon River" },
+  { id: "alakanuk", label: "Alakanuk, Alaska", latitude: 62.7, longitude: -164.6, years: "2023", basin: "yukon", anchor: [180, 545], campaigns: "Yukon River (May 2023) · Yukon Delta (September 2023)" },
+  { id: "fuyuan", label: "Fuyuan, China", latitude: 48.4, longitude: 134.3, years: "2018", basin: "amur", anchor: [825, 215], setting: "Heilongjiang River" },
+  { id: "pingliang", label: "Pingliang, China", latitude: 35.5, longitude: 106.7, years: "2014, 2016", basin: "yellow", anchor: [705, 618], campaigns: "Loess Plateau (2014) · Kongtong Mountain (2016)" },
+  { id: "baiyin-jingtai", label: "Baiyin / Jingtai, China", latitude: 37.2, longitude: 104.1, years: "2015", basin: "yellow", anchor: [325, 205], setting: "Jingtai Stone Forest" },
+  { id: "linxia", label: "Linxia, China", latitude: 35.6, longitude: 103.2, years: "2015", basin: "yellow", anchor: [185, 550], setting: "Loess Plateau" },
 ];
 
-export const DEFAULT_ROTATION = [155, -38, 0];
+export const DEFAULT_ROTATION = [-173, -60, 0];
 export const FIELD_VIEWS = {
-  pacific: { rotation: DEFAULT_ROTATION, label: "Across the Pacific", detail: "Alaska and eastern Asia" },
-  alaska: { rotation: [156, -61, 0], label: "Alaska", detail: "Koyukuk River, Yukon River, and Yukon Delta" },
-  china: { rotation: [-113, -42, 0], label: "China", detail: "Heilongjiang and the Loess Plateau" },
+  pacific: { rotation: DEFAULT_ROTATION, label: "North Pacific", detail: "Select a river or a field site to see the basin map.",
+    labels: { yukon: [838, 188], amur: [325, 610], yellow: [145, 206] } },
+  alaska: { rotation: [156, -61, 0], label: "Alaska", detail: "Koyukuk River, Yukon River and Yukon Delta",
+    labels: { yukon: [780, 240], amur: [270, 535], yellow: [163, 100] } },
+  china: { rotation: [-113, -42, 0], label: "China", detail: "Heilongjiang River and the Yellow River basin",
+    labels: { yukon: [844, 128], amur: [755, 415], yellow: [236, 553] } },
 };
 
 const RAD = Math.PI / 180;
@@ -51,6 +55,10 @@ export function createFieldGlobe(root) {
   const dataToggle = root.querySelector("[data-field-morepoc]");
   const dataCount = root.querySelector("[data-field-morepoc-count]");
   const dataKey = root.querySelector("[data-field-morepoc-key]");
+  const basinKey = root.querySelector("[data-field-basin-key]");
+  const basinTitle = root.querySelector("[data-field-basin-title]");
+  const stage = root.querySelector(".field-globe-stage");
+  const globeDescription = canvas.getAttribute("aria-label");
   const doc = root.ownerDocument;
   const win = doc.defaultView;
   const geo = win.d3;
@@ -68,17 +76,26 @@ export function createFieldGlobe(root) {
 
   const land = pathsToGeoJSON(win.WORLD_LAND, geo);
   const basins = pathsToGeoJSON(win.HYDROBASINS_MAP?.background || [], geo, BASIN_SOURCE_FRAME);
-  const visited = pathsToGeoJSON((win.HYDROBASINS_MAP?.visited || []).flatMap((basin) => basin.paths), geo, BASIN_SOURCE_FRAME);
+  const outlines = new Map();
+  for (const [id, basin] of Object.entries(FIELD_BASINS)) {
+    const feature = win.HYDROBASINS_MAP?.visited?.find(entry => entry.name === basin.outline);
+    if (feature) outlines.set(id, pathsToGeoJSON(feature.paths, geo, BASIN_SOURCE_FRAME));
+  }
   const graticule = geo.geoGraticule().step([30, 30])();
-  const locations = morepocLocations(win.MOREPOC_FIELDS || [], win.MOREPOC_SITES || []);
+  let locations;
   const projection = geo.geoOrthographic().clipAngle(90).precision(0.4);
   const path = geo.geoPath(projection, context);
   const motion = win.matchMedia("(prefers-reduced-motion: reduce)");
   const state = {
-    rotation: [...DEFAULT_ROTATION], manualPause: motion.matches, manualPauseOverride: false, hovering: false,
+    rotation: [...DEFAULT_ROTATION], manualPause: true, hovering: false,
     focused: false, dragging: false, inView: true, documentHidden: doc.hidden,
-    activeId: "", view: "", markers: [], dataMarkers: [], showMorepoc: false, tween: null,
+    activeId: "", view: "pacific", basin: "", map: null, markers: [], labels: [], dataMarkers: [], showMorepoc: false, tween: null,
   };
+  const maps = new Map();
+  let pending = null;
+  let mapError = false;
+  let dataError = false;
+  let plotLocations = [];
   let size = 0;
   let radius = 0;
   let frame = 0;
@@ -98,27 +115,46 @@ export function createFieldGlobe(root) {
   };
 
   const syncControls = () => {
+    const basin = FIELD_BASINS[state.basin];
+    if (basin) canvas.dataset.basin = state.basin;
+    else delete canvas.dataset.basin;
+    canvas.setAttribute("aria-label", basin ? basin.name + " basin. Select a site from the list, or press Escape for the globe." : globeDescription);
+    if (basinKey) {
+      basinKey.textContent = basin ? "Modelled drainage" : "River basin";
+      basinKey.classList.toggle("drainage", Boolean(basin));
+    }
+    if (basinTitle) {
+      basinTitle.hidden = !basin;
+      basinTitle.textContent = basin?.outline || "";
+    }
+    toggle.hidden = Boolean(basin);
+    if (locations) plotLocations = basin ? locations.filter(row => row.basins.has(basin.dataset)) : locations;
     toggle.textContent = state.manualPause ? "Rotate" : "Pause";
     toggle.setAttribute("aria-label", state.manualPause ? "Start globe rotation" : "Pause globe rotation");
     root.dataset.globeState = shouldAnimate(state) ? "rotating" : "paused";
     siteButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.fieldSite === state.activeId)));
-    viewButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.fieldView === state.view)));
+    viewButtons.forEach((button) => {
+      button.hidden = Boolean(basin) && button.dataset.fieldView !== "pacific";
+      button.setAttribute("aria-pressed", String(button.dataset.fieldView === state.view));
+    });
     if (dataToggle) {
       dataToggle.setAttribute("aria-pressed", String(state.showMorepoc));
-      dataToggle.textContent = state.showMorepoc ? "Hide MOREPOC locations" : "Show MOREPOC locations";
-      dataToggle.disabled = !locations.length;
+      if (!dataToggle.disabled) dataToggle.textContent = state.showMorepoc ? "Hide MOREPOC locations" : "Show MOREPOC locations";
     }
     if (dataCount) {
-      dataCount.hidden = !state.showMorepoc;
-      dataCount.textContent = locations.length + " grouped locations";
+      dataCount.hidden = !state.showMorepoc && !dataError;
+      dataCount.textContent = dataError ? "MOREPOC unavailable. Please try again." :
+        plotLocations.length + " reported positions" + (basin ? " in this river system" : " worldwide") + ". Points can overlap.";
     }
     if (dataKey) dataKey.hidden = !state.showMorepoc;
     const site = FIELD_SITES.find((entry) => entry.id === state.activeId);
     const view = FIELD_VIEWS[state.view];
-    label.textContent = site?.label || view?.label || "Seven places, one field record";
-    detail.textContent = site ? "Field campaigns: " + site.years : view?.detail || "Choose a site, or drag the globe to explore.";
+    label.textContent = site?.label || (basin ? (state.basin === "yukon" ? "Alaska" : "China") : view?.label || "Field locations");
+    detail.textContent = site ? site.campaigns || site.setting + " · " + site.years
+      : basin ? "Select a labelled site to see its field campaigns." : view?.detail || "Choose a site, or drag the globe to explore.";
+    if (mapError) detail.textContent += " Basin map unavailable. Showing the globe.";
     const message = label.textContent + ". " + detail.textContent
-      + (state.showMorepoc ? " MOREPOC layer on: " + locations.length + " geocoded river/location groups." : "");
+      + (state.showMorepoc || dataError ? " " + dataCount.textContent : "");
     if (status.textContent !== message) status.textContent = message;
     invalidate();
   };
@@ -127,30 +163,65 @@ export function createFieldGlobe(root) {
     const target = [...rotation];
     target[0] = state.rotation[0] + normalizeAngle((target[0] - state.rotation[0]) * RAD) / RAD;
     state.manualPause = true;
-    state.manualPauseOverride = true;
     const instant = motion.matches || !state.inView || state.documentHidden;
     state.tween = instant ? null : { from: [...state.rotation], to: target, start: win.performance.now() };
     if (instant) state.rotation = target;
     syncControls();
   };
-  const selectSite = (site) => {
-    state.activeId = site.id;
+  const leaveBasin = () => {
+    pending = null;
+    loading.hidden = true;
+    state.basin = "";
+    state.map = null;
+    state.activeId = "";
+    mapError = false;
+  };
+  const selectBasin = async (id, site = null) => {
+    const basin = FIELD_BASINS[id];
+    state.manualPause = true;
+    state.tween = null;
+    mapError = false;
+    const selection = { id, site };
+    pending = selection;
+    if (!maps.has(id)) {
+      maps.set(id, loadBasin(basin, geo));
+    }
+    loading.hidden = false;
+    loading.textContent = "Loading " + basin.name + " basin...";
+    try {
+      const map = await maps.get(id);
+      if (pending !== selection || destroyed) return;
+      state.map = map;
+    } catch {
+      maps.delete(id);
+      if (pending !== selection || destroyed) return;
+      leaveBasin();
+      mapError = true;
+      state.activeId = site?.id || "";
+      state.view = id === "yukon" ? "alaska" : "china";
+      flyTo(FIELD_VIEWS[state.view].rotation);
+      return;
+    }
+    pending = null;
+    loading.hidden = true;
+    state.basin = id;
+    state.activeId = site?.id || "";
     state.view = "";
-    flyTo([-site.longitude, -site.latitude, 0]);
+    syncControls();
   };
 
   const resize = () => {
     const nextSize = Math.max(1, Math.round(canvas.getBoundingClientRect().width));
-    const ratio = Math.min(win.devicePixelRatio || 1, nextSize < 420 ? 1.5 : 2);
+    const ratio = Math.min(win.devicePixelRatio || 1, 2);
     const pixels = Math.round(nextSize * ratio);
     if (canvas.width === pixels && size === nextSize) return;
     size = nextSize;
-    radius = size * 0.43;
+    radius = size * 0.37;
     canvas.width = pixels;
-    canvas.height = pixels;
+    canvas.height = Math.round(pixels * .8);
     context.setTransform(pixels / size, 0, 0, pixels / size, 0, 0);
-    projection.scale(radius).translate([size / 2, size / 2]);
-    ocean = context.createRadialGradient(size * 0.35, size * 0.3, 0, size / 2, size / 2, radius);
+    projection.scale(radius).translate([size / 2, size * .4]);
+    ocean = context.createRadialGradient(size * 0.35, size * 0.3, 0, size / 2, size * .4, radius);
     ocean.addColorStop(0, "#205e69");
     ocean.addColorStop(1, "#12333c");
     shade = context.createLinearGradient(size * 0.2, size * 0.3, size * 0.9, size * 0.65);
@@ -173,8 +244,84 @@ export function createFieldGlobe(root) {
     } else if (shouldAnimate(state)) {
       state.rotation[0] = normalizeAngle((state.rotation[0] + delta * 0.0018) * RAD) / RAD;
     }
-    projection.rotate(state.rotation);
     context.clearRect(0, 0, size, size);
+    const map = state.map;
+    if (map) drawRelief(context, map, size);
+    else drawGlobe();
+    const rotate = geo.geoRotation(state.rotation);
+    const position = (lon, lat) => {
+      if (map) {
+        const [x, y] = map.project([lon, lat]);
+        if (x < 0 || x > 1000 || y < 0 || y > 720) return null;
+        return [x * size / 1000, (y + 40) * size / 1000];
+      }
+      const rotated = rotate([lon, lat]);
+      if (Math.cos(rotated[0] * RAD) * Math.cos(rotated[1] * RAD) <= 0.02) return null;
+      return projection([lon, lat]);
+    };
+    state.dataMarkers = state.showMorepoc ? plotLocations.flatMap((location) => {
+      const point = position(location.lon, location.lat);
+      if (!point) return [];
+      const [x, y] = point;
+      return [{ label: "MOREPOC: " + [...location.basins].join(", ") + " (" + location.lat + "°, " + location.lon + "°)", x, y }];
+    }) : [];
+    if (!map) drawObservations(2.4);
+    state.labels = [];
+    const view = FIELD_VIEWS[state.view];
+    if (view && !state.tween) {
+      for (const [id, shape] of outlines) {
+        const basin = FIELD_BASINS[id];
+        const center = position(...geo.geoCentroid(shape));
+        if (!center) continue;
+        const rect = callout(context, size, center, view.labels[id], basin.name);
+        state.labels.push({ ...rect, basin: id, label: basin.name });
+      }
+    }
+    state.markers = FIELD_SITES.flatMap((site) => {
+      if (map && site.basin !== state.basin) return [];
+      const point = position(site.longitude, site.latitude);
+      if (!point) return [];
+      const [x, y] = point;
+      const active = state.activeId === site.id;
+      if (map) {
+        const rect = callout(context, size, point, site.anchor, site.label.split(",")[0], active);
+        state.labels.push({ ...rect, site, label: site.label });
+      }
+      context.beginPath();
+      context.arc(x, y, active ? 10 : map ? 6 : 4, 0, 2 * Math.PI);
+      context.fillStyle = active ? "#f8c47e" : "#ce5027";
+      context.fill();
+      context.strokeStyle = active ? "#763619" : "#fffdf5";
+      context.lineWidth = active ? 2.5 : 1.4;
+      context.stroke();
+      if (active) {
+        context.beginPath();
+        context.arc(x, y, 3.5, 0, 2 * Math.PI);
+        context.fillStyle = "#763619";
+        context.fill();
+      }
+      return [{ site, x, y }];
+    });
+    if (map) drawObservations(3.2);
+    if (!pending) loading.hidden = true;
+    root.dataset.globeReady = "true";
+    if ((state.tween || shouldAnimate(state)) && state.inView && !state.documentHidden) invalidate();
+  }
+
+  function drawObservations(r) {
+    context.fillStyle = "#83e3eb";
+    context.strokeStyle = "#14333d";
+    context.lineWidth = .95;
+    for (const { x, y } of state.dataMarkers) {
+      context.beginPath();
+      context.arc(x, y, r, 0, 2 * Math.PI);
+      context.fill();
+      context.stroke();
+    }
+  }
+
+  function drawGlobe() {
+    projection.rotate(state.rotation);
     context.beginPath();
     path(SPHERE);
     context.fillStyle = ocean;
@@ -189,7 +336,6 @@ export function createFieldGlobe(root) {
     for (const [geometry, color, width] of [
       [graticule, "rgba(225,239,238,.13)", 0.6],
       [basins, "rgba(23,66,60,.16)", 0.5],
-      [visited, "rgba(222,153,100,.9)", 1.1],
     ]) {
       context.beginPath();
       path(geometry);
@@ -204,78 +350,70 @@ export function createFieldGlobe(root) {
     context.strokeStyle = "rgba(208,233,231,.4)";
     context.lineWidth = 1;
     context.stroke();
-
-    const rotate = geo.geoRotation(state.rotation);
-    state.dataMarkers = state.showMorepoc ? locations.flatMap((location) => {
-      const coordinates = [location.lon, location.lat];
-      const rotated = rotate(coordinates);
-      if (Math.cos(rotated[0] * RAD) * Math.cos(rotated[1] * RAD) <= 0.02) return [];
-      const [x, y] = projection(coordinates);
+    for (const shape of outlines.values()) {
       context.beginPath();
-      context.arc(x, y, 2.4, 0, 2 * Math.PI);
-      context.fillStyle = "#83d0d5";
+      path(shape);
+      context.fillStyle = "#ffe0a5";
       context.fill();
-      context.strokeStyle = "rgba(7,38,45,.65)";
-      context.lineWidth = 0.6;
+      context.strokeStyle = "#994420";
+      context.lineWidth = 1.1;
       context.stroke();
-      return [{ site: { label: (location.river || location.basin) + ", " + location.country }, x, y }];
-    }) : [];
-    state.markers = FIELD_SITES.flatMap((site) => {
-      const coordinates = [site.longitude, site.latitude];
-      const rotated = rotate(coordinates);
-      if (Math.cos(rotated[0] * RAD) * Math.cos(rotated[1] * RAD) <= 0.02) return [];
-      const [x, y] = projection(coordinates);
-      const active = state.activeId === site.id;
-      context.beginPath();
-      context.arc(x, y, active ? 11 : 7, 0, 2 * Math.PI);
-      context.fillStyle = active ? "rgba(242,193,123,.2)" : "rgba(215,112,75,.13)";
-      context.fill();
-      context.beginPath();
-      context.arc(x, y, active ? 5 : 3.7, 0, 2 * Math.PI);
-      context.fillStyle = active ? "#f2c17b" : "#d7704b";
-      context.fill();
-      context.strokeStyle = "#f9f8f3";
-      context.lineWidth = 1.2;
-      context.stroke();
-      return [{ site, x, y }];
-    });
-    loading.hidden = true;
-    root.dataset.globeReady = "true";
-    if ((state.tween || shouldAnimate(state)) && state.inView && !state.documentHidden) invalidate();
+    }
   }
 
-  const nearestMarker = (event) => {
+  const hitTest = (event) => {
     const rect = canvas.getBoundingClientRect();
     const x = (event.clientX - rect.left) * size / rect.width;
-    const y = (event.clientY - rect.top) * size / rect.height;
-    return state.markers.map((marker) => ({ ...marker, distance: Math.hypot(marker.x - x, marker.y - y) }))
-      .filter((marker) => marker.distance < 14).sort((a, b) => a.distance - b.distance)[0];
+    const y = (event.clientY - rect.top) * size / rect.width;
+    const box = state.labels.find(b => x >= b.left && x <= b.left + b.w && y >= b.top && y <= b.top + b.h);
+    if (box) return box;
+    const nearest = (markers, max) => {
+      let hit;
+      for (const marker of markers) {
+        const d = Math.hypot(marker.x - x, marker.y - y);
+        if (d < max) { hit = marker; max = d; }
+      }
+      return hit;
+    };
+    const marker = nearest(state.markers, 14);
+    const data = nearest(state.dataMarkers, 5);
+    return { site: marker?.site, label: data?.label || marker?.site.label };
   };
-  const nearestDataMarker = (event) => {
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left) * size / rect.width;
-    const y = (event.clientY - rect.top) * size / rect.height;
-    return state.dataMarkers.map((marker) => ({ ...marker, distance: Math.hypot(marker.x - x, marker.y - y) }))
-      .filter((marker) => marker.distance < 8).sort((a, b) => a.distance - b.distance)[0];
-  };
-  if (dataToggle) listen(dataToggle, "click", () => {
+  if (dataToggle) listen(dataToggle, "click", async () => {
+    if (!locations) {
+      dataToggle.disabled = true;
+      dataToggle.textContent = "Loading MOREPOC...";
+      try {
+        const response = await win.fetch(new URL("./morepoc/observations.json", import.meta.url));
+        if (!response.ok) throw new Error("MOREPOC");
+        locations = atlasPositions(await response.json());
+        dataError = false;
+      } catch {
+        dataError = true;
+      }
+      if (destroyed) return;
+      dataToggle.disabled = false;
+      if (dataError) { syncControls(); return; }
+    }
     state.showMorepoc = !state.showMorepoc;
     syncControls();
   });
   siteButtons.forEach((button) => listen(button, "click", () => {
     const site = FIELD_SITES.find((entry) => entry.id === button.dataset.fieldSite);
-    if (site) selectSite(site);
+    if (!site) return;
+    selectBasin(site.basin, site);
+    if (stage && win.innerWidth <= 800) stage.scrollIntoView({ block: "nearest" });
   }));
-  viewButtons.forEach((button) => listen(button, "click", () => {
-    state.activeId = "";
-    state.view = button.dataset.fieldView;
+  const showView = (id) => {
+    leaveBasin();
+    state.view = id;
     flyTo(FIELD_VIEWS[state.view].rotation);
-  }));
+  };
+  viewButtons.forEach((button) => listen(button, "click", () => showView(button.dataset.fieldView)));
   listen(toggle, "click", () => {
-    state.manualPauseOverride = true;
     state.manualPause = !state.manualPause;
     if (!state.manualPause) {
-      state.activeId = "";
+      leaveBasin();
       state.view = "";
       state.tween = null;
     }
@@ -288,18 +426,22 @@ export function createFieldGlobe(root) {
   listen(canvas, "blur", () => { state.focused = false; syncControls(); });
   listen(canvas, "pointerdown", (event) => {
     if (event.button !== 0) return;
-    drag = { x: event.clientX, yaw: state.rotation[0] };
     dragged = false;
+    if (state.basin) return;
+    leaveBasin();
+    drag = { x: event.clientX, yaw: state.rotation[0] };
     state.dragging = true;
     state.manualPause = true;
-    state.manualPauseOverride = true;
+    if (state.tween) state.view = "";
     state.tween = null;
     canvas.setPointerCapture(event.pointerId);
     syncControls();
   });
   listen(canvas, "pointermove", (event) => {
     if (!drag) {
-      canvas.title = (nearestMarker(event) || nearestDataMarker(event))?.site.label || "";
+      const target = hitTest(event);
+      canvas.title = target.label || "";
+      canvas.style.cursor = target.site || target.basin ? "pointer" : "";
       return;
     }
     const movement = event.clientX - drag.x;
@@ -316,17 +458,18 @@ export function createFieldGlobe(root) {
   listen(canvas, "pointercancel", endDrag);
   listen(canvas, "click", (event) => {
     if (dragged) { dragged = false; return; }
-    const marker = nearestMarker(event);
-    if (marker) selectSite(marker.site);
+    const target = hitTest(event);
+    if (target.site) selectBasin(target.site.basin, target.site);
+    else if (target.basin) selectBasin(target.basin);
   });
   listen(canvas, "keydown", (event) => {
+    if (event.key === "Escape") { showView("pacific"); return; }
     const adjustments = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] };
     if (!adjustments[event.key]) return;
     event.preventDefault();
+    leaveBasin();
     state.manualPause = true;
-    state.manualPauseOverride = true;
     state.tween = null;
-    state.activeId = "";
     state.view = "";
     state.rotation[0] += adjustments[event.key][0];
     state.rotation[1] = Math.max(-75, Math.min(75, state.rotation[1] + adjustments[event.key][1]));
@@ -334,7 +477,7 @@ export function createFieldGlobe(root) {
   });
   listen(doc, "visibilitychange", () => { state.documentHidden = doc.hidden; lastTime = 0; syncControls(); });
   listen(motion, "change", () => {
-    if (motion.matches || !state.manualPauseOverride) state.manualPause = motion.matches;
+    if (motion.matches) state.manualPause = true;
     if (motion.matches && state.tween) {
       state.rotation = state.tween.to;
       state.tween = null;
