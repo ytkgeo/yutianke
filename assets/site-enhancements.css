@@ -166,6 +166,11 @@
 .field-globe-readout{display:grid;gap:.3rem;padding:1rem 1.15rem;border-top:1px solid rgba(222,239,238,.12)}
 .field-globe-readout strong{font-family:"Iowan Old Style",Georgia,serif;font-size:1.15rem;line-height:1.25}
 .field-globe-readout>span{color:#d3e1e1;font-size:.83rem;line-height:1.45}
+.field-photo-links{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.3rem}
+.field-photo-links a:not([hidden]){display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#f8c47e;font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:.24em}
+.field-photo-links img{width:64px;height:44px;object-fit:cover;border-radius:3px}
+.field-photo-links a:hover,.field-photo-links a:focus-visible{color:white}
+.field-photo-links a:focus-visible{outline:2px solid #f8c47e;outline-offset:3px}
 .field-globe-key{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.45rem;color:#c0d1d1;font-size:.75rem}
 .field-globe-key span{display:inline-flex;align-items:center;gap:.35rem}
 .field-globe-key span::before{content:"";width:7px;height:7px;border:1px solid #dfa06e;border-radius:50%;background:#d7704b}
@@ -224,6 +229,7 @@
 .about-page .photo-wall-section h2{margin-bottom:0}
 .about-page .photo-wall{display:flex;gap:1rem;overflow-x:auto;padding:.25rem 0 .8rem;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--teal) var(--line)}
 .about-page .photo-wall-item{flex:0 0 clamp(240px,34vw,360px);scroll-snap-align:start}
+.about-page .photo-wall-item[data-photo-site]{scroll-margin-top:10rem}
 .about-page .photo-wall-item img{height:240px}
 .about-page .photo-wall-item figcaption{opacity:1;font-size:.78rem;background:linear-gradient(transparent,rgba(0,0,0,.78))}
 .photo-carousel-controls{display:flex;gap:.5rem;flex:none}

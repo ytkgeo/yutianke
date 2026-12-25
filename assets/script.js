@@ -187,10 +187,11 @@ document.querySelectorAll(".about-page .photo-wall-section").forEach((section) =
     count.textContent = `${index + 1} / ${group.length}`;
   };
 
-  const open = (figure) => {
+  const open = (figure, selection) => {
     const wall = walls.find((w) => w.contains(figure));
-    group = wall ? [...wall.querySelectorAll(".photo-wall-item")] : items;
+    group = selection || (wall ? [...wall.querySelectorAll(".photo-wall-item")] : items);
     opener = figure;
+    box.setAttribute("aria-label", selection ? selection[0].dataset.photoSite + " field photos" : wall?.getAttribute("aria-label") || "Photos");
     show(group.indexOf(figure));
     box.hidden = false;
     document.body.style.overflow = "hidden";
@@ -201,6 +202,10 @@ document.querySelectorAll(".about-page .photo-wall-section").forEach((section) =
     box.hidden = true;
     img.removeAttribute("src");
     document.body.style.overflow = "";
+    if (opener?.id && location.hash === "#" + opener.id) {
+      const section = group[index].closest(".photo-wall-section");
+      if (section?.id) history.replaceState(history.state, "", "#" + section.id);
+    }
     group[index]?.focus();
     opener = null;
   };
@@ -220,6 +225,16 @@ document.querySelectorAll(".about-page .photo-wall-section").forEach((section) =
   prevBtn.addEventListener("click", () => show(index - 1));
   nextBtn.addEventListener("click", () => show(index + 1));
   closeBtn.addEventListener("click", close);
+
+  // Map links collect captioned photos across the different field galleries.
+  const openLinkedSite = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const site = target?.dataset.photoSite;
+    if (site) open(target, items.filter(item => item.dataset.photoSite === site));
+    else if (!box.hidden) close();
+  };
+  window.addEventListener("hashchange", openLinkedSite);
+  openLinkedSite();
 
   box.addEventListener("click", (event) => {
     if (event.target === box || event.target.tagName === "FIGURE") close();

@@ -51,6 +51,7 @@ export function createFieldGlobe(root) {
   const detail = root.querySelector("[data-field-globe-detail]");
   const loading = root.querySelector("[data-field-globe-loading]");
   const siteButtons = [...root.querySelectorAll("[data-field-site]")];
+  const photoLinks = [...root.querySelectorAll("[data-field-photos]")];
   const viewButtons = [...root.querySelectorAll("[data-field-view]")];
   const dataToggle = root.querySelector("[data-field-morepoc]");
   const dataCount = root.querySelector("[data-field-morepoc-count]");
@@ -133,6 +134,7 @@ export function createFieldGlobe(root) {
     toggle.setAttribute("aria-label", state.manualPause ? "Start globe rotation" : "Pause globe rotation");
     root.dataset.globeState = shouldAnimate(state) ? "rotating" : "paused";
     siteButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.fieldSite === state.activeId)));
+    photoLinks.forEach((link) => { link.hidden = link.dataset.fieldPhotos !== state.activeId; });
     viewButtons.forEach((button) => {
       button.hidden = Boolean(basin) && button.dataset.fieldView !== "pacific";
       button.setAttribute("aria-pressed", String(button.dataset.fieldView === state.view));

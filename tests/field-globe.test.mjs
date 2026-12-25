@@ -28,6 +28,32 @@ test("field sites match the campaign index and map to just three study basins", 
   }
 });
 
+test("map photo links lead to captioned site photos or the general field gallery", () => {
+  const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+  const page = read("latest-updates.html").split('id="field-sites"')[1].split("</section>")[0];
+  const about = read("about.html");
+  assert.match(page, /href="about\.html#field-me"/);
+  assert.ok(about.includes('id="field-me"'));
+  const links = [...page.matchAll(/href="([^"#]+)#([^"]+)" data-field-photos="([^"]+)"/g)];
+  assert.deepEqual(links.map(match => match[3]).sort(), ["alakanuk", "beaver", "huslia"]);
+  for (const [, file, anchor, id] of links) {
+    assert.ok(FIELD_SITES.some(site => site.id === id));
+    const target = read(file).split('id="' + anchor + '"')[1];
+    assert.ok(target, anchor);
+    if (file === "field-atlas.html") {
+      assert.equal(anchor, id);
+      assert.ok(target.split("</section>")[0].includes("<img "));
+    } else {
+      assert.ok(target.split(">")[0].includes('data-photo-site="' + id + '"'));
+      const photos = about.split('data-photo-site="' + id + '"').slice(1);
+      for (const photo of photos) {
+        const caption = photo.split("<figcaption>")[1].split("</figcaption>")[0];
+        assert.ok(caption.toLowerCase().includes(id), caption);
+      }
+    }
+  }
+});
+
 test("relief panels align with the atlas and retain distinct reported positions", () => {
   const positions = atlasPositions(atlas);
   assert.equal(positions.length, 852);
